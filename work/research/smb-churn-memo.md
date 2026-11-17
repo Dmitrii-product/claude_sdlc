@@ -20,16 +20,23 @@ Influence = each account's ARR split evenly across the reasons in its churn note
 
 | # | Gap | Accounts | ARR (split) | Our squad? |
 |---|---|---|---|---|
-| 1 | Shift marketplace (worker posts a shift, coworkers claim it) | 3 | $19,758 | **Yes** |
-| 2 | Shift swaps between workers | 4 | $13,350 | **Yes** |
-| 3 | "Coverage" (the note doesn't say which feature) | 2 | $8,010 | **Yes** |
-| 4 | Audit history of schedule changes | 1 | $6,408 | **Shared**: Platform stores it; we record and export the events |
-| 5 | Open shifts | 2 | $4,806 | **Yes** |
-| 6 | Shift give-away with manager approval | 1 | $4,272 | **Yes** |
-| 7= | Android notifications (bug) | 1 | $1,602 | **Yes** |
-| 7= | Payroll bundled with scheduling | 1 | $1,602 | **No** (Integrations / company-level) |
+| 1 | **Shift coverage:** any in-app way to get a shift covered when a worker can't make it | 10 | $50,196 (84%) | **Yes** |
+| 2 | Audit history of schedule changes | 1 | $6,408 (11%) | **Shared**: Platform stores it; we record and export the events |
+| 3= | Android notifications (bug) | 1 | $1,602 (3%) | **Yes** |
+| 3= | Payroll bundled with scheduling | 1 | $1,602 (3%) | **No** (Integrations / company-level) |
 
-Gaps 1, 2, 3, 5 and 6 are one need: shift coverage. Together they cover all 10 accounts and **84% of product-driven ARR**. **87% of product-driven ARR is fully ours to build**, 11% is shared with Platform, and 3% belongs to another team.
+Percentages are shares of product-driven ARR ($59,808). The 10 coverage accounts lost $63,012 in total.
+
+Customers described the coverage gap in different words. Some named more than one, so the counts add up to more than 10:
+- swaps (4 accounts)
+- a marketplace (3)
+- open shifts (2)
+- give-away (1)
+- just "coverage" (2)
+
+They're one build: our designer Marco estimates the options "share 70% of the plumbing (eligibility, approval, notifications)" (Slack line 81). The split by wording is in the workbook.
+
+**87% of product-driven ARR is fully ours to build**, 11% is shared with Platform, and 3% belongs to another team.
 
 ## Evidence
 - **Churn notes name the gap directly.** For example: "Wanted shift swaps with approval. Said they'd come back if we build it." (Blue Fin Poke, churn file line 5)
