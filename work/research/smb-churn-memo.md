@@ -27,21 +27,22 @@ Influence = each account's ARR split evenly across the reasons in its churn note
 
 Percentages are shares of product-driven ARR ($59,808). The 10 coverage accounts lost $63,012 in total. **87% of product-driven ARR is fully ours to build**, 11% is shared with Platform, and 3% belongs to another team.
 
-### Shift coverage, broken down by priority
-Priority is based on the same ARR split as the table above. Two accounts (Iron Temple, Daily Grind) named two variants each.
+### Shift coverage: build order, effort and ARR
+Effort is what each step adds on top of the steps before it.
 
-| Priority | Variant | What it means | Accounts | ARR (split) | Share of coverage |
-|---|---|---|---|---|---|
-| 1 | Shift marketplace | A worker posts a shift they can't work; any eligible coworker claims it | 3 | $19,758 | 39% |
-| 2 | Shift swaps | Two workers trade shifts | 4 | $13,350 | 27% |
-| 3 | Open shifts | Unassigned shifts that eligible workers can claim | 2 | $4,806 | 10% |
-| 4 | Give-away | A worker hands a shift to one named coworker | 1 | $4,272 | 9% |
-| — | Just "coverage" | Variant not named. Not ranked until we ask the 2 accounts | 2 | $8,010 | 16% |
-| | **Total** | | **10 distinct** | **$50,196** | |
+| Order | Variant | What this step adds | Effort | Accounts | ARR (split) | ARR covered so far |
+|---|---|---|---|---|---|---|
+| 1 | Shift swaps (two workers trade shifts) | The foundation every variant needs, plus the two-way trade | **L** | 4 | $13,350 | $13,350 |
+| 2 | Give-away (to one named coworker) | Nothing new: the one-way version of a swap | **S** | 1 | $4,272 | $17,622 |
+| 3 | Shift marketplace (post a shift; any eligible coworker claims it) | A board of offered shifts, alerts to everyone eligible, first claim wins | **M** | 3 | $19,758 | $37,380 |
+| 4 | Open shifts (claim unassigned shifts) | Managers post unassigned shifts to the same board | **S** | 2 | $4,806 | $42,186 |
+| — | Just "coverage" | Not ranked until we ask the 2 accounts which variant they meant | — | 2 | $8,010 | |
 
-- **Manager approval applies to every variant.** 2 churned accounts asked for it, and so do 3 current tickets (SUP-4453, SUP-4465, SUP-4482).
-- **Priorities 1 and 2 depend on how each churn note was worded.** Current customers ask for swaps most (6 tickets from 4 accounts); no ticket uses the word "marketplace".
-- **It's one build.** Marco estimates the variants "share 70% of the plumbing (eligibility, approval, notifications)" (Slack line 81).
+- **Step 1 builds the shared foundation.** Marco estimates the variants "share 70% of the plumbing (eligibility, approval, notifications)" (Slack line 81). It also depends on the Android push fix (WX-210, 11 points) and the overnight-overlap bug fix (WX-215).
+- **Effort is my relative estimate, not engineering's.** No variant has an engineering estimate yet (WX-221 and WX-222 are unestimated). The sizes come from counting the new components each step needs (workbook, section C). Check them with Priya.
+- **Why swaps first:** the most churned accounts (4) and the most current demand (6 tickets from 4 accounts).
+- **Trade-off:** the marketplace has the most churned ARR, and all 3 of its accounts went to CrewCal, but it ships third. Making it step 2 would cover $33,108 after two steps instead of $17,622.
+- **Manager approval applies to every variant.** 2 churned accounts and 3 current tickets ask for it (SUP-4453, SUP-4465, SUP-4482).
 
 ## Evidence
 - **Churn notes name the gap directly.** For example: "Wanted shift swaps with approval. Said they'd come back if we build it." (Blue Fin Poke, churn file line 5)
@@ -57,7 +58,7 @@ Priority is based on the same ARR split as the table above. Two accounts (Iron T
 5. **Small sample:** 22 accounts in one quarter.
 
 ## Recommendation
-- **Make shift coverage the squad's Q1 focus.** Start with what priorities 1 and 2 share ($33K): a worker offers a shift to anyone eligible, or trades it with a coworker, and the manager approves. Add open shifts on the same foundation next. Record who initiated each change from day one; that unlocks the shared audit log with Platform.
+- **Make shift coverage the squad's Q1 focus, built in this order:** swaps, give-away, marketplace, open shifts. Get engineering estimates before committing dates. Record who initiated each change from day one; that unlocks the shared audit log with Platform.
 - **Firm up the evidence before committing:**
   - Run exit calls with 3–5 of the 10 accounts. Blue Fin Poke said it would come back, so it's a win-back candidate.
   - Pull Jan–Sep tickets for all 22 accounts.
