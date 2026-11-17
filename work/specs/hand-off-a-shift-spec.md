@@ -2,6 +2,7 @@
 
 - **Intent:** [`work/intents/hand-off-a-shift-intent.md`](../intents/hand-off-a-shift-intent.md) · **Product owner:** PM, Workforce Experience · **Version:** v0.5 · **Status:** draft
 - **Reviews:** [v0.2 review](../reviews/hand-off-a-shift-spec-review.md) · [v0.3 review](../reviews/hand-off-a-shift-spec-v0.3-review.md) · [v0.4 review](../reviews/hand-off-a-shift-spec-v0.4-review.md)
+- **Linear (epic):** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Tickets:** [`work/tickets/README.md`](../tickets/README.md), which maps every Linear issue to its ticket file
 - **Policy owners consulted:** compliance ☐ · privacy ☐ · UX writing ☐. Legal questions are collected in section 10.
 - **Name in the product:** "Give away a shift". "Hand off" is the internal name (`policy-ux-writing`).
 - **Change log:**
