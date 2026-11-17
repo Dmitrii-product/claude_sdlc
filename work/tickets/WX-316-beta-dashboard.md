@@ -1,6 +1,7 @@
 # WX-316: Beta dashboard, analytics events and control group
 
 - **Linear:** [DMI-33](https://linear.app/happyfannybear/issue/DMI-33/wx-316-beta-dashboard-analytics-events-and-control-group) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 1
+- **Linear labels:** Team: Data · Surface: Data & analytics · **Status:** Backlog · **Assignee:** PM until the team joins Linear
 - **Type:** story · **Priority:** P0 for beta · **Estimate:** 3 · **Spec refs:** Section 12 ([spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Lena Fischer
 - **Depends on:** WX-312 ([DMI-31](https://linear.app/happyfannybear/issue/DMI-31/wx-312-tag-every-schedule-change-with-its-source-manager-edit-or-hand))

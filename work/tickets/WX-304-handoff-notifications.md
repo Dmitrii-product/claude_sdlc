@@ -1,6 +1,7 @@
 # WX-304: Hand-off notifications for workers, and manager push on automatic approval
 
 - **Linear:** [DMI-28](https://linear.app/happyfannybear/issue/DMI-28/wx-304-hand-off-notifications-for-workers-and-manager-push-on) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 0
+- **Linear labels:** Team: Workforce · Surface: Notifications, Worker app · **Status:** Backlog · **Assignee:** PM until the team joins Linear
 - **Type:** story · **Priority:** P1 · **Estimate:** 5 · **Spec refs:** Section 7; BR-10, BR-13 ([spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Wei Zhang (+ Ana Lima)
 - **Depends on:** WX-303 ([DMI-26](https://linear.app/happyfannybear/issue/DMI-26/wx-303-coworker-takes-an-offered-shift-automatic-approval)), WX-210 ([DMI-7](https://linear.app/happyfannybear/issue/DMI-7/wx-210-migrate-android-push-to-the-new-fcm-api))

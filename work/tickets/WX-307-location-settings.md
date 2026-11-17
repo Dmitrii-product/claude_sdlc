@@ -1,6 +1,7 @@
 # WX-307: Location settings: turn hand-offs on/off and choose approval mode
 
 - **Linear:** [DMI-23](https://linear.app/happyfannybear/issue/DMI-23/wx-307-location-settings-turn-hand-offs-onoff-and-choose-approval-mode) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 0
+- **Linear labels:** Team: Workforce · Surface: Manager web, Backend · **Status:** Backlog · **Assignee:** PM until the team joins Linear
 - **Type:** story · **Priority:** P1 · **Estimate:** 5 · **Spec refs:** UC-7; BR-4, BR-14 (`location_disabled`), BR-16 ([spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Jonas Weber (manager web) + Sam Okoro
 - **Depends on:** WX-301 ([DMI-19](https://linear.app/happyfannybear/issue/DMI-19/wx-301-hand-off-event-log-storage-and-daily-reconciliation)), Platform: roles ([DMI-10](https://linear.app/happyfannybear/issue/DMI-10/platform-raj-patel-roles-who-can-approve-hand-offs-and-change-settings))

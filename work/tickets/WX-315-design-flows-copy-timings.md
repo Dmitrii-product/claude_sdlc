@@ -1,6 +1,7 @@
 # WX-315: Design: hand-off flows, copy and timings
 
 - **Linear:** [DMI-20](https://linear.app/happyfannybear/issue/DMI-20/wx-315-design-hand-off-flows-copy-and-timings) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 0
+- **Linear labels:** Team: Workforce · Surface: Design · **Status:** Backlog · **Assignee:** PM until the team joins Linear
 - **Type:** design · **Priority:** P0 · **Estimate:** not pointed · **Spec refs:** Sections 4, 7, 9; policy-ux-writing ([spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Marco Rossi
 - **Depends on:** —

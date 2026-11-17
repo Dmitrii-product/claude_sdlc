@@ -1,6 +1,7 @@
 # WX-306: A manager's change to a shift cancels its open offer
 
 - **Linear:** [DMI-27](https://linear.app/happyfannybear/issue/DMI-27/wx-306-a-managers-change-to-a-shift-cancels-its-open-offer) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 0
+- **Linear labels:** Team: Workforce · Surface: Manager web, Backend · **Status:** Backlog · **Assignee:** PM until the team joins Linear
 - **Type:** story · **Priority:** P1 · **Estimate:** 3 · **Spec refs:** UC-8; BR-14 (`shift_changed`) ([spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Sam Okoro + Jonas Weber
 - **Depends on:** WX-302 ([DMI-22](https://linear.app/happyfannybear/issue/DMI-22/wx-302-worker-offers-a-shift-to-eligible-coworkers))

@@ -1,6 +1,7 @@
 # WX-302: Worker offers a shift to eligible coworkers
 
 - **Linear:** [DMI-22](https://linear.app/happyfannybear/issue/DMI-22/wx-302-worker-offers-a-shift-to-eligible-coworkers) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 0
+- **Linear labels:** Team: Workforce · Surface: Worker app, Backend · **Status:** Backlog · **Assignee:** PM until the team joins Linear
 - **Type:** story · **Priority:** P0 · **Estimate:** 8 · **Spec refs:** UC-1; BR-1, BR-2a–f, BR-8, BR-9; NFR-1 ([spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Sam Okoro (API, eligibility) + Ana Lima (worker app)
 - **Depends on:** WX-215 ([DMI-6](https://linear.app/happyfannybear/issue/DMI-6/wx-215-overnight-shifts-not-flagged-as-overlapping)), WX-301 ([DMI-19](https://linear.app/happyfannybear/issue/DMI-19/wx-301-hand-off-event-log-storage-and-daily-reconciliation))

@@ -1,6 +1,7 @@
 # WX-301: Hand-off event log: storage and daily reconciliation
 
 - **Linear:** [DMI-19](https://linear.app/happyfannybear/issue/DMI-19/wx-301-hand-off-event-log-storage-and-daily-reconciliation) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 0
+- **Linear labels:** Team: Workforce · Surface: Backend · **Status:** Backlog · **Assignee:** PM until the team joins Linear
 - **Type:** story (enabler) · **Priority:** P0 · **Estimate:** 5 · **Spec refs:** NFR-1–NFR-8, section 14 ([spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Sam Okoro
 - **Depends on:** —

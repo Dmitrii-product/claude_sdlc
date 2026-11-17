@@ -1,6 +1,7 @@
 # WX-311: Email channel for manager notifications
 
 - **Linear:** [DMI-21](https://linear.app/happyfannybear/issue/DMI-21/wx-311-email-channel-for-manager-notifications) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 0
+- **Linear labels:** Team: Workforce · Surface: Notifications, Backend · **Status:** Backlog · **Assignee:** PM until the team joins Linear
 - **Type:** story (enabler) · **Priority:** P1 · **Estimate:** 3 · **Spec refs:** Section 7; BR-15 ([spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Wei Zhang
 - **Depends on:** —
