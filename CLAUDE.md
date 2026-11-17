@@ -7,7 +7,9 @@ Everything about ShiftNest, its customers, competitors and people is invented.
 ## Who I am (the user)
 - Role: Senior PM, **Workforce Experience pod** at ShiftNest.
 - I report to Daniel Okafor (VP Product).
-- <!-- Add your own preferences here, e.g. writing style, how blunt you want feedback, language. -->
+- Language: everything committed to this repo (documents, code, comments, commit messages) is in **English**,
+  even when we talk in another language in chat.
+- <!-- Add your own preferences here, e.g. writing style, how blunt you want feedback. -->
 
 ## The company
 - **ShiftNest**: shift scheduling + team messaging for multi-location restaurants, cafés and retail.
