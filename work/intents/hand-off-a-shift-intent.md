@@ -97,7 +97,7 @@ Hand-offs happen inside ShiftNest, so the schedule stays right without the manag
 | Offer to everyone eligible, let the worker pick one person (interview 03), or both? | Design | No |
 | Which plans get it switched on by default, without burdening single-location owners? | PM + Sales | No |
 | Can we enforce hour limits for minors (policy C7)? | Legal (Nadia) + Engineering | Yes |
-| Do customers' "swap" requests mostly mean a one-way hand-off? | PM: exit calls. Blue Fin Poke "said they'd come back". | No, but it shapes later steps |
+| Do customers' "swap" requests mostly mean a one-way hand-off? | PM: exit calls. Blue Fin Poke: "Said they'd come back if we build it." | No, but it shapes later steps |
 | How much work is it, and when? | Engineering (Priya) | Yes, for planning |
 
 ## Out of scope for v1
