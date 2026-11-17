@@ -1,7 +1,7 @@
 # Spec: Hand off a shift (v1)
 
-- **Intent:** [`work/intents/hand-off-a-shift-intent.md`](../intents/hand-off-a-shift-intent.md) · **Product owner:** PM, Workforce Experience · **Version:** v0.4 · **Status:** draft
-- **Reviews:** [v0.2 review](../reviews/hand-off-a-shift-spec-review.md) · [v0.3 review](../reviews/hand-off-a-shift-spec-v0.3-review.md)
+- **Intent:** [`work/intents/hand-off-a-shift-intent.md`](../intents/hand-off-a-shift-intent.md) · **Product owner:** PM, Workforce Experience · **Version:** v0.5 · **Status:** draft
+- **Reviews:** [v0.2 review](../reviews/hand-off-a-shift-spec-review.md) · [v0.3 review](../reviews/hand-off-a-shift-spec-v0.3-review.md) · [v0.4 review](../reviews/hand-off-a-shift-spec-v0.4-review.md)
 - **Policy owners consulted:** compliance ☐ · privacy ☐ · UX writing ☐. Legal questions are collected in section 10.
 - **Name in the product:** "Give away a shift". "Hand off" is the internal name (`policy-ux-writing`).
 - **Change log:**
@@ -21,6 +21,7 @@
     - no web inbox: managers get push + email, and manual approvals reuse the manager-mobile approval screen from WX-212;
     - minimum rest is removed from v1;
     - manual mode and `birth_date` are kept.
+  - **v0.5 (PM decision, 2026-11-17):** nobody can approve a hand-off they offered or took (BR-17).
 
 ## 1. Summary
 A worker who can't work a shift offers it to eligible coworkers at the same location. The first eligible coworker to take it gets it:
@@ -78,6 +79,7 @@ Until approval, the original worker keeps the shift and stays responsible for it
 - **Alternative flows:**
   - **No eligible coworkers.** "Nobody can take this shift right now. Let your manager know." No offer is created. (Wording: see the sick-leave note in section 7.)
   - **Under 4 h to shift start.** The action isn't available: "It's too close to your shift. Let your manager know."
+  - **Manual mode, and nobody else can approve** (e.g. the offerer is the location's only manager and there's no other admin). The app warns: "Nobody else can approve this. Ask an admin." The offer can still be made, but it expires if nobody approves it (BR-17).
 
 ### UC-2: Coworker takes an offered shift
 - **Actor:** Taker. **Trigger:** a notification, or the list of shifts offered to them.
@@ -105,7 +107,7 @@ Two branches, chosen by the location's approval setting (BR-4, UC-7).
 - **Why it's safe:** BR-2 (including the weekly limit and the under-18 rule) is checked at the moment of the take. Automatic approval can't put anyone over their limit or approve a minor (policies C4, C7).
 
 #### UC-3B: Manager approves or declines (location setting: manual)
-- **Actor:** Manager. **Where:** the manager mobile app, in the same approval list as time-off requests (reusing WX-212).
+- **Actor:** Any manager of the location, or an account admin, **who is neither the offerer nor the taker** (BR-17). **Where:** the manager mobile app, in the same approval list as time-off requests (reusing WX-212).
 - **Trigger:** a push and an email: "Diego M. wants to take Keisha T.'s Sat Nov 28 shift. Approve or decline."
 - **Preconditions:** status is TAKEN.
 - **Main flow:**
@@ -116,6 +118,7 @@ Two branches, chosen by the location's approval setting (BR-4, UC-7).
 - **Alternative flows:**
   - **Decline.** Status becomes **DECLINED**. The offerer keeps the shift and can offer it again as a new offer. The offerer and taker are notified. `handoff.declined` is logged.
   - **The taker is no longer eligible at approval.** Approve is blocked and the reason is shown. The manager can only decline.
+  - **The manager is the offerer or the taker** (e.g. a shift lead with manager rights). They can see the request, but Approve and Decline are disabled: "Someone else has to approve this." The request goes to the other approvers (BR-17).
 
 ### UC-4: Offer expires
 - **Actor:** System. **Trigger:** the expiry time arrives (BR-7) while the status is OFFERED, or TAKEN in manual mode.
@@ -211,6 +214,7 @@ Two branches, chosen by the location's approval setting (BR-4, UC-7).
 | **BR-14** | Open offers are cancelled automatically when:<br>• a manager edits, deletes, reassigns or unpublishes the shift (UC-8, `shift_changed`);<br>• hand-offs are turned off for the location (UC-7, `location_disabled`);<br>• the account's feature flag is turned off (section 13, `feature_disabled`).<br>Offerers and any takers are told their shifts are unchanged. | PM decisions 2026-11-17 |
 | **BR-15** | Managers are told in advance about offers nobody has taken, by **push and email**: a daily digest at 19:00 location time covering the next 36 h, plus an immediate alert for offers under 4 h from expiry that weren't in a digest (UC-6). Times are PROPOSED. | PM decisions 2026-11-17; interview 01 lines 10 and 20; policy N3 |
 | **BR-16** | **Minors.** Workers get a new optional `birth_date` and an "18 or older" tick, both visible to managers and admins only (section 14).<br>• A worker under 18 on the shift date can **give away** their shifts but can't **take** hand-offs (BR-2h); managers keep assigning them directly, as today.<br>• **Turning a location on:** a manager must confirm that every worker under 18 has a birth date entered (UC-7). That covers existing staff.<br>• **Adding a worker while hand-offs are on:** the manager must enter a birth date or tick "18 or older". A worker with neither is not eligible to take (BR-2h). | Policy C7; L5 |
+| **BR-17** | **No self-approval.** Nobody can approve or decline a hand-off they offered or took.<br>• In manual mode, the approval request goes to the location's other managers and to account admins.<br>• If nobody else can approve, the offerer is warned when making the offer (UC-1), and an unapproved request expires (BR-7).<br>• Automatic mode is unaffected, because the system approves. | PM decision 2026-11-17; policies C1, C2; v0.4 review R3 |
 
 **Difference from today's app:** when a manager assigns a shift directly, going over the weekly limit is only a **warning** (`app/src/schedule.js` lines 71–73). For hand-offs it makes the coworker ineligible. That's intentional: interview 01 line 20 ("it should stop them going into overtime"), SUP-4465, and policy C4.
 
@@ -221,13 +225,13 @@ Managers get alerts by **mobile push and email**; there is no web inbox in v1. E
 |---|---|---|---|
 | Offer created | Eligible coworkers | Push (urgent if the shift starts within 24 h, otherwise batched) + in-app list | "A Sat Nov 28, 1:00–9:00 PM barista shift is up for grabs. Tap to take it." |
 | Approved automatically | Managers | Push (batched) + listed in the evening digest | "Diego M. now works Keisha T.'s Sat Nov 28, 1:00–9:00 PM shift. Approved automatically." |
-| Taken (manual mode) | Managers | Push + email; approve in the manager mobile app | "Diego M. wants to take Keisha T.'s Sat Nov 28 shift. Approve or decline." |
+| Taken (manual mode) | Managers and admins who can approve (not the offerer or taker; BR-17) | Push + email; approve in the manager mobile app | "Diego M. wants to take Keisha T.'s Sat Nov 28 shift. Approve or decline." |
 | Taken (manual mode) | Offerer | Push | "Diego M. took your Sat Nov 28 shift. Waiting for your manager." |
 | Approved | Offerer + taker | Push | "Approved: your Sat Nov 28 shift is now Diego M.'s." / "You're on Sat Nov 28, 1:00–9:00 PM." |
 | Declined | Offerer + taker | Push | "Not approved. Your Sat Nov 28 shift is still yours." |
 | Evening digest | Managers | Push + email (full list) | "2 offered shifts in the next 36 hours have no taker yet. Tap to review." |
 | Short-notice alert | Managers | Push + email | "Nobody has taken Keisha T.'s Sat 1:00 PM shift. The offer ends at 11:00 AM." |
-| Approval reminder (manual mode) | Managers | Push + email | "Approve or decline Diego M.'s request before 11:00 AM." |
+| Approval reminder (manual mode) | Managers and admins who can approve (BR-17) | Push + email | "Approve or decline Diego M.'s request before 11:00 AM." |
 | Offerer reminder | Offerer | Push | "Nobody has taken your Sat Nov 28 shift yet. It's still yours." |
 | Expired | Offerer (+ managers, taker) | Push | "Nobody could take your Sat Nov 28 shift in time. It's still yours." |
 | Shift changed by manager | Offerer + taker | Push | "Your manager changed your Sat Nov 28 shift, so your offer was cancelled." |
@@ -292,6 +296,11 @@ Names use first name + last initial (policies P1, P3). Wording follows `policy-u
     - offerers and takers are notified;
     - offers at the account's other locations are not affected.
 29. **Source of every schedule change (NFR-9).** Given an approved hand-off and a manager's edit of another shift after publishing, then the warehouse shows the first change with `source = handoff` and the second with `source = manager_edit`.
+30. **No self-approval (BR-17).** Given manual mode and a shift lead with manager rights who took a shift, when they open the request, then:
+    - Approve and Decline are disabled, with "Someone else has to approve this";
+    - the request is sent to the location's other managers and to account admins;
+    - no approval event ever has `actor_user_id` equal to `from_worker_id` or `to_worker_id`.
+31. **Nobody else can approve (BR-17).** Given manual mode, an offerer who is the location's only manager, and no other account admin, when they offer a shift, then they see "Nobody else can approve this. Ask an admin." If it's taken and nobody approves, it expires at the normal time (BR-7).
 
 ## 9. Decisions and proposed defaults
 | Topic | v0.4 position | Status | Evidence for the exact value? |
@@ -302,6 +311,7 @@ Names use first name + last initial (policies P1, P3). Wording follows `policy-u
 | Minimum rest | Removed from v1; affected locations excluded from the rollout | **PM decided** | — |
 | Minors | `birth_date` + "18 or older" tick; under-18s can't take; activation confirmation; new workers need one or the other | **PM decided**; Legal to confirm (L5) | The data model has no such field today (`app/src/schedule.js` line 6; `app/data/seed.json` workers) |
 | Shift changed or location switched off | Cancel open offers | **PM decided** | — |
+| Self-approval | Not allowed; manual-mode requests go to other managers and admins (BR-17) | **PM decided** | — |
 | Outcome metric | Count manager-made after-publish edits only; tag every change with its source | **PM asked for a proposal**; this is it (section 12) | Definition in `company/metrics.md` line 10 |
 | Offer and expiry timing | Offers until 4 h before start; expiry 2 h before start | Proposed | **No.** Placeholders; validate with Marco and 3–5 managers |
 | Manager digest | Evening (**PM decided**); 19:00 / 36 h window / 4 h short-notice: proposed | Partly | Evenings are when managers sort out coverage ("Sunday nights are my coverage night", interview 01 line 10); the exact hour isn't evidenced |
@@ -334,7 +344,7 @@ ShiftNest and its customers are fictional, but these are real US legal areas. Th
 | Policy | How this spec complies | Concern |
 |---|---|---|
 | C1 Record every change | NFR-1: shift, from, to, time, actor, `initiated_by`, `approval_mode`, `cancel_reason` | — |
-| C2 Voluntary means documented | BR-12; the offer and the take are explicit actions in the product | L3 |
+| C2 Voluntary means documented | BR-12; the offer and the take are explicit actions in the product; BR-17 keeps the approver separate from the people involved | L3 |
 | C3 Both workers consent | The taker must tap "Take" (UC-2) | — |
 | C4 Overtime visible before approval | BR-2e makes over-limit coworkers ineligible, checked at the take, so no approval, automatic or manual, can go over the limit | L1 (known limitations) |
 | C5 Notice windows | Hand-offs are employee-initiated; manager changes after approval are employer edits, as today | Harbor Foods needs premium help later (Slack line 13); L4 |
@@ -370,6 +380,7 @@ There's no evidence yet to set numeric targets. **Phase 1 of the rollout sets th
 | **Guardrail:** no-show rate | Warehouse | ≈ 3.1% (same weeks: 2.97–3.23%) | Not worse than control | Guardrail |
 | **Guardrail:** hand-offs approved over the limit | `to_worker_week_hours_after` > limit (events) | — | **0** | Guardrail |
 | **Guardrail:** minors taking hand-offs | Events joined with `birth_date` | — | **0** | Guardrail |
+| **Guardrail:** self-approvals | Approval events whose `actor_user_id` equals `from_worker_id` or `to_worker_id` (events) | — | **0** | Guardrail |
 | **Guardrail:** event integrity | State changes reconciled daily against events (NFR-8) | — | **100%** | Guardrail |
 | Support load | Tickets tagged hand-off (Support) | — | Watch | Signal |
 | Lagging | Monthly logo churn 2.6% → 2.0% (Q1 OKR, `company/strategy.md`); worker WAU rate ≈ 41%, excluding the week of Oct 12 (analytics outage, Slack line 71) | — | Not provable in a beta | Lagging |
@@ -399,6 +410,7 @@ How ShiftNest rolls out features to part of the customer base isn't documented i
 - **Kill switch, any phase:**
   - any hand-off approved over a worker's limit;
   - any minor taking a hand-off;
+  - any hand-off approved by its own offerer or taker;
   - events missing or duplicated in the daily reconciliation;
   - a security or privacy incident.
 - **Pause (no new accounts):**
@@ -481,6 +493,7 @@ Analytics events for the success metrics are a separate stream, IDs only (P4). `
 | 13 | Manager web inbox assumed but not documented | spec-review v0.3 | Priya Nair | No web inbox: push + email; approvals in the manager mobile app, reusing WX-212 | Resolved (PM decision) |
 | 14 | Names unavailable in the 3-year log after a worker is deleted | spec-review v0.3 | Kenji Mori + Raj Patel | Keep minimal identity for the retention period (proposed) | Open; L8 |
 | 15 | Approval and settings permissions undefined (incl. shift leads) | spec-review v0.3 | Raj Patel + PM | Define roles; enforce on the server | Open |
+| 16 | A shift lead could approve a hand-off they offered or took | spec-review v0.4 | PM | Nobody can approve their own hand-off (BR-17, AC 30–31) | Resolved |
 
 ## 16. Open questions and dependencies on other teams
 | Question / ask | Who | Blocks |
