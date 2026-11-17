@@ -25,18 +25,23 @@ Influence = each account's ARR split evenly across the reasons in its churn note
 | 3= | Android notifications (bug) | 1 | $1,602 (3%) | **Yes** |
 | 3= | Payroll bundled with scheduling | 1 | $1,602 (3%) | **No** (Integrations / company-level) |
 
-Percentages are shares of product-driven ARR ($59,808). The 10 coverage accounts lost $63,012 in total.
+Percentages are shares of product-driven ARR ($59,808). The 10 coverage accounts lost $63,012 in total. **87% of product-driven ARR is fully ours to build**, 11% is shared with Platform, and 3% belongs to another team.
 
-Customers described the coverage gap in different words. Some named more than one, so the counts add up to more than 10:
-- swaps (4 accounts)
-- a marketplace (3)
-- open shifts (2)
-- give-away (1)
-- just "coverage" (2)
+### Shift coverage, broken down by priority
+Priority is based on the same ARR split as the table above. Two accounts (Iron Temple, Daily Grind) named two variants each.
 
-They're one build: our designer Marco estimates the options "share 70% of the plumbing (eligibility, approval, notifications)" (Slack line 81). The split by wording is in the workbook.
+| Priority | Variant | What it means | Accounts | ARR (split) | Share of coverage |
+|---|---|---|---|---|---|
+| 1 | Shift marketplace | A worker posts a shift they can't work; any eligible coworker claims it | 3 | $19,758 | 39% |
+| 2 | Shift swaps | Two workers trade shifts | 4 | $13,350 | 27% |
+| 3 | Open shifts | Unassigned shifts that eligible workers can claim | 2 | $4,806 | 10% |
+| 4 | Give-away | A worker hands a shift to one named coworker | 1 | $4,272 | 9% |
+| — | Just "coverage" | Variant not named. Not ranked until we ask the 2 accounts | 2 | $8,010 | 16% |
+| | **Total** | | **10 distinct** | **$50,196** | |
 
-**87% of product-driven ARR is fully ours to build**, 11% is shared with Platform, and 3% belongs to another team.
+- **Manager approval applies to every variant.** 2 churned accounts asked for it, and so do 3 current tickets (SUP-4453, SUP-4465, SUP-4482).
+- **Priorities 1 and 2 depend on how each churn note was worded.** Current customers ask for swaps most (6 tickets from 4 accounts); no ticket uses the word "marketplace".
+- **It's one build.** Marco estimates the variants "share 70% of the plumbing (eligibility, approval, notifications)" (Slack line 81).
 
 ## Evidence
 - **Churn notes name the gap directly.** For example: "Wanted shift swaps with approval. Said they'd come back if we build it." (Blue Fin Poke, churn file line 5)
@@ -52,7 +57,7 @@ They're one build: our designer Marco estimates the options "share 70% of the pl
 5. **Small sample:** 22 accounts in one quarter.
 
 ## Recommendation
-- **Make shift coverage the squad's Q1 focus.** Start with give-away and swaps with manager approval, then build the marketplace and open shifts on the same foundation. Record who initiated each change from day one; that unlocks the shared audit log with Platform.
+- **Make shift coverage the squad's Q1 focus.** Start with what priorities 1 and 2 share ($33K): a worker offers a shift to anyone eligible, or trades it with a coworker, and the manager approves. Add open shifts on the same foundation next. Record who initiated each change from day one; that unlocks the shared audit log with Platform.
 - **Firm up the evidence before committing:**
   - Run exit calls with 3–5 of the 10 accounts. Blue Fin Poke said it would come back, so it's a win-back candidate.
   - Pull Jan–Sep tickets for all 22 accounts.
