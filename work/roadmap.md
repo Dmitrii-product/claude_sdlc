@@ -3,6 +3,8 @@
 - **Updated:** 2026-11-17 by PM, Workforce Experience · **Status:** draft, for review with Daniel (VP Product) and Priya (EM)
 - **Replaces:** `inbox/planning/roadmap-current.md` (Oct 19, previous PM). That file is kept as evidence and isn't edited.
 - **Priority project:** Hand off a shift (v1). [Spec](specs/hand-off-a-shift-spec.md) · [Tickets](tickets/README.md) · [Linear project](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7)
+- **Decision record:** [`decisions/03-q1-sequence.md`](decisions/03-q1-sequence.md): the Q1 sequence, what each yes costs, what we say no to, and messages to Hannah, Daniel and Aisha.
+- **Linear:** every item below is in Linear. Projects: [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7), [Schedule change history (audit)](https://linear.app/happyfannybear/project/schedule-change-history-audit-94dd59351ce9), [Open shift board](https://linear.app/happyfannybear/project/open-shift-board-60a69a39e752). Backlog items are issues DMI-36 to DMI-44.
 - **Format:** Now / Next / Later. Dates are targets, not promises. No item has an engineering estimate from Priya yet. The capacity math below is the PM's rough check, not an estimate.
 
 ## Summary
@@ -20,20 +22,20 @@
 ## Now: Q4 2026 (sprints 24–26, Nov 23 – Jan 1)
 | Item | Status | Owner (eng) | Depends on | OKR | Notes |
 |---|---|---|---|---|---|
-| Worker app: availability editor redesign | On Track, ships Nov 20 | Ana | — | Worker app as a habit | 2 carry-over tickets in sprint 24: WX-201 (3 points), WX-204 (2) (`backlog.csv` lines 2–3) |
+| Worker app: availability editor redesign | On Track, ships Nov 20 | Ana | — | Worker app as a habit | 2 carry-over tickets in sprint 24: WX-201 (3 points, DMI-36), WX-204 (2, DMI-37) (`backlog.csv` lines 2–3) |
 | **Android push migration to the new FCM API** (WX-210, Linear DMI-7) | Not Started, **added** | Wei (8–10 points) + Ana (3) | — | All three | Wasn't on the old roadmap. Android delivery is 91%, down from 97% (Slack line 54). It gates the hand-off beta (spec 13.2). Priya wants it as early as possible (`team-capacity.md` line 27). |
 | Manager mobile: approve time-off requests (WX-212, DMI-5) | In progress, 60% done | Ana | — | Keep SMB customers | Now also a hand-off prerequisite: manual approvals reuse this screen (WX-309) |
 | Overnight shifts not flagged as overlapping (WX-215, DMI-6) | Not Started, needs estimate | Sam | — | Keep SMB customers | Bug, but on the critical path: hand-off eligibility uses the same overlap check. 4 tickets (SUP-4445, 4455, 4471, 4480). |
-| "Only notify affected workers" on republish (WX-211) | Not Started | Wei, after FCM | WX-210 | Worker app as a habit | 5 points, backend only, no mobile work. 3 accounts asked: "Half my staff now ignore notifications" (SUP-4411, Casa Verde). |
+| "Only notify affected workers" on republish (WX-211, DMI-38) | Not Started | Wei, after FCM | WX-210 | Worker app as a habit | 5 points, backend only, no mobile work. 3 accounts asked: "Half my staff now ignore notifications" (SUP-4411, Casa Verde). |
 | **Hand off a shift (v1): design and backend foundation** | Not Started | Marco (design), Sam, Wei | WX-215; Platform (DMI-8, 9, 10) | Keep SMB customers | Design and timings (WX-315), event log (WX-301), manager email (WX-311). Starts in sprint 25; mobile work starts after Ana's prerequisites. |
 
 ## Next: Q1 2027 (sprints 27–32, Jan 4 – Mar 26)
 | Item | Status | Owner | Depends on | OKR | Notes |
 |---|---|---|---|---|---|
 | **Hand off a shift (v1): build → phase 0 internal → phase 1 closed beta** | Not Started, **at risk** for Q1 (D1) | PM; Sam, Ana, Wei, Jonas; Lena (data) | WX-210, WX-212, WX-215; Platform; Legal L5, L6, L8 | Keep SMB customers; Worker app as a habit | 69 points across 15 tickets. Closed beta: ~20 Pro accounts plus a matched control group, 3–4 weeks (spec 13.2). Rough target: beta starts mid-Feb to early Mar. |
-| **Schedule change history (audit): capture** (re-scoped WX-223) | Not Started, **moved up from Later**, scope depends on D2 | PM; Jonas + Sam; Raj (Platform storage) | WX-301, WX-312; Platform `audit_events` (DMI-8) | Win upmarket | Record every schedule change (who, what, when, initiated by) in Platform's `audit_events`. The history screen and export come later. Evidence: Harbor Foods (Slack line 12), Northline Fitness (SUP-4414, SUP-4469), Daybreak Coffee (SUP-4495), and Fresh Market Co, who churned (`churn-reasons-q3-2026.csv` line 20). |
-| React Native 0.74 → 0.76 upgrade (WX-225) | Not Started | Ana | — | — | "Not urgent until March" (`backlog.csv` line 16). Planned for March, after the hand-off mobile work (D1). |
-| Worker app: schedule load on old Android (WX-216) | Not Started, **moved behind hand-off mobile work** (D1) | Ana | — | Worker app as a habit | 8–10 s load (`backlog.csv` line 8). Android rates 4.1★ vs 4.6★ on iOS (`strategy.md` line 9). How much it moves weekly active users (WAU) is unknown. March if there's room, otherwise Q2. |
+| **Schedule change history (audit): capture** (re-scoped WX-223; [DMI-34](https://linear.app/happyfannybear/issue/DMI-34) in project P-DMI-3) | Not Started, **moved up from Later**, scope depends on D2 | PM; Jonas + Sam; Raj (Platform storage) | WX-301, WX-312; Platform `audit_events` (DMI-8) | Win upmarket | Record every schedule change (who, what, when, initiated by) in Platform's `audit_events`. The history screen and export come later. Evidence: Harbor Foods (Slack line 12), Northline Fitness (SUP-4414, SUP-4469), Daybreak Coffee (SUP-4495), and Fresh Market Co, who churned (`churn-reasons-q3-2026.csv` line 20). |
+| React Native 0.74 → 0.76 upgrade (WX-225, DMI-41) | Not Started | Ana | — | — | "Not urgent until March" (`backlog.csv` line 16). Planned for March, after the hand-off mobile work (D1). |
+| Worker app: schedule load on old Android (WX-216, DMI-39) | Not Started, **moved behind hand-off mobile work** (D1) | Ana | — | Worker app as a habit | 8–10 s load (`backlog.csv` line 8). Android rates 4.1★ vs 4.6★ on iOS (`strategy.md` line 9). How much it moves weekly active users (WAU) is unknown. March if there's room, otherwise Q2. |
 
 ## Later: Q2 2027 and beyond
 In rough order. What comes after v1 is decided at the phase 1 exit (D4).
@@ -41,9 +43,9 @@ In rough order. What comes after v1 is decided at the phase 1 exit (D4).
 | Item | Why it's here | Depends on |
 |---|---|---|
 | **Hand off a shift: phase 2 open beta → GA** | Earliest Q2: 4 weeks of open beta after phase 1, then GA (spec 13.2) | Phase 1 exit; Legal L1, L4, L7 |
-| **Schedule change history: screen + CSV export** | Second half of WX-223. Out of v1 scope (spec section 2). | Capture (Next); Legal L7 |
+| **Schedule change history: screen + CSV export** ([DMI-45](https://linear.app/happyfannybear/issue/DMI-45)) | Second half of WX-223. Out of v1 scope (spec section 2). | Capture (Next); Legal L7 |
 | **Minimum rest between shifts (hand-offs v1.1)**, **new** (D3) | Locations under rest rules (e.g. Seattle, Oregon, Chicago) can't get hand-offs until this exists (spec L2, 13.2). That includes most of Harbor Foods (WA, OR, Chicago; Slack line 10). | Legal L2 |
-| **Open shift board** (WX-222) | Managers post shifts nobody is assigned to; eligible workers claim them. Out of v1. Re-scoped to reuse v1's eligibility, approval and notifications: "They share 70% of the plumbing" (Slack line 81). May help weekly active users (Marco's view, not data). | v1 GA; D4 |
+| **Open shift board** (WX-222 → project P-DMI-2, first issue [DMI-35](https://linear.app/happyfannybear/issue/DMI-35)) | Managers post shifts nobody is assigned to; eligible workers claim them. Out of v1. Re-scoped to reuse v1's eligibility, approval and notifications: "They share 70% of the plumbing" (Slack line 81). May help weekly active users (Marco's view, not data). | v1 GA; D4 |
 | Manager approval in the web app | Only if phase 1 shows manual-mode offers expiring for managers who work on the web (spec section 16) | Phase 1 data |
 | Pickup across locations | Out of v1. CrewCal has it (intent, "How competitors do it"). | v1 GA |
 | Custom auto-approve conditions | What's left of the old "auto-approve rules" item; v1 already approves automatically by default | Phase 1 data |
@@ -53,10 +55,10 @@ In rough order. What comes after v1 is decided at the phase 1 exit (D4).
 ## Not on this roadmap: other teams
 | Item | Owner | Our part |
 |---|---|---|
-| SSO, permissions, manager 2FA (WX-224) | Platform (Raj) | Roles for hand-off approvals (DMI-10) |
+| SSO, permissions, manager 2FA (WX-224 → DMI-44) | Platform (Raj) | Roles for hand-off approvals (DMI-10) |
 | `audit_events` storage | Platform (Raj) | We write events to it (DMI-8) |
-| Payroll export, incl. column order (WX-218) | Integrations | Confirm the new assignee after a hand-off (DMI-11) |
-| Department labor cost report for Brightside (WX-219) | Integrations, which owns labor cost reporting (`roadmap-current.md` line 27) | **PM owes Aisha a clear answer** for Brightside ($41K ARR, renews in March; Slack line 47) |
+| Payroll export, incl. column order (WX-218 → DMI-42) | Integrations | Confirm the new assignee after a hand-off (DMI-11) |
+| Department labor cost report for Brightside (WX-219 → [DMI-43](https://linear.app/happyfannybear/issue/DMI-43)) | Integrations, which owns labor cost reporting (`roadmap-current.md` line 27) | **PM owes Aisha a clear answer** for Brightside ($41K ARR, renews in March; Slack line 47) |
 | Fair Workweek premium tooling (Harbor Foods' third ask) | Integrations / Platform (company bet B, `strategy.md` line 21) | Our hand-off events can feed it later |
 
 **Saying no to in Q1:**
@@ -187,7 +189,7 @@ In rough order. What comes after v1 is decided at the phase 1 exit (D4).
 2. What does "not urgent until March" mean for WX-225? Is it a hard deadline? (Ana)
 3. Year-end holidays in sprint 26: who is out, and for how long? (Priya)
 4. How much of WX-212 is left in points? It's 60% done, but the backlog still shows 5. (Ana)
-5. Should the old backlog items (WX-211, 216, 225, 223, 222) go into Linear as issues or projects? (PM)
+5. ~~Should the old backlog items go into Linear?~~ Done on 2026-11-17: WX-222 and WX-223 became projects; the other items became issues DMI-36 to DMI-44. WX-221 wasn't filed; the hand-off project replaces it.
 
 ## Sources
 - **Planning inputs:**
