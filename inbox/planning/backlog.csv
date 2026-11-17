@@ -1,0 +1,16 @@
+id,title,type,estimate_points,status,requested_by,area,notes
+WX-201,Availability editor: save partial week,story,3,carryover from sprint 23,PM,mobile,Was 60% done; Ana
+WX-204,Availability editor: accessibility fixes (screen reader labels),chore,2,carryover from sprint 23,Design,mobile,Ana
+WX-210,Migrate Android push to new FCM API,chore,11,ready,Priya,backend+mobile,Wei 8-10 + Ana 3. Android delivery 91% and falling
+WX-211,Only notify affected workers on republish,story,5,ready,Support,backend,"SUP-4411, 4442, 4476"
+WX-212,Manager mobile: approve time-off requests (finish),story,5,in progress,PM,mobile,Ana; 60% done
+WX-215,Overnight shifts not flagged as overlapping,bug,?,needs triage,Support,backend,"SUP-4445, 4455, 4471, 4480. Sam suspects midnight handling"
+WX-216,Worker app: schedule load slow on old Android,chore,8,ready,Support,mobile,8-10s load; Ana
+WX-218,Payroll export: configurable column order,story,3,wrong team?,Support,integrations,Integrations pod owns export
+WX-219,Department labor cost report (Brightside),story,?,wrong team?,CS,integrations,Data model has roles not departments
+WX-220,Print-friendly weekly schedule improvements,story,2,ready,Support,web,Exists but hard to find
+WX-221,Shift swaps v1,epic,?,needs spec,PM,all,No spec yet
+WX-222,Open shift board,epic,?,needs spec,Design,all,
+WX-223,Schedule change history (audit),epic,?,needs spec,Sales/Legal,backend+web,Platform building shared audit_events table in Q1
+WX-224,Manager 2FA,story,?,wrong team?,Support,platform,Platform owns auth
+WX-225,Upgrade React Native 0.74 -> 0.76,chore,5,ready,Ana,mobile,Not urgent until March

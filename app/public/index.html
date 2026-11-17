@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShiftNest mini</title>
+  <style>
+    :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1b; --muted:#6b6b66; --line:#e3e3de; --accent:#2f6f5e; --warn:#a15c00; --bad:#b3261e; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:14px/1.4 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--ink); }
+    header { padding:16px 20px; border-bottom:1px solid var(--line); background:var(--card); }
+    h1 { margin:0; font-size:18px; } .sub { color:var(--muted); }
+    main { padding:16px 20px; overflow-x:auto; }
+    table { border-collapse:collapse; background:var(--card); min-width:900px; width:100%; }
+    th, td { border:1px solid var(--line); padding:6px; vertical-align:top; text-align:left; }
+    th { background:#efefea; font-weight:600; }
+    .shift { border-radius:6px; padding:4px 6px; margin:2px 0; background:#e7f1ee; border-left:3px solid var(--accent); }
+    .shift.open { background:#fff4e5; border-left-color:var(--warn); }
+    .shift.conflict { background:#fde8e6; border-left-color:var(--bad); }
+    .role { color:var(--muted); font-size:12px; }
+    .hours.over { color:var(--bad); font-weight:600; }
+    .msg { margin:12px 0; padding:8px 10px; border-radius:6px; display:none; }
+    .msg.ok { display:block; background:#e7f1ee; } .msg.err { display:block; background:#fde8e6; }
+    select, button { font:inherit; }
+  </style>
+</head>
+<body>
+<header>
+  <h1 id="loc">ShiftNest mini</h1>
+  <div class="sub">Weekly schedule · practice app for the PM exercises · state resets on restart</div>
+</header>
+<main>
+  <div id="msg" class="msg"></div>
+  <table id="grid"></table>
+</main>
+<script>
+const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function addDays(iso, n) { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); }
+
+async function load() {
+  const data = await (await fetch('/api/schedule')).json();
+  render(data);
+}
+
+function render(data) {
+  document.getElementById('loc').textContent = data.location.name + ' — week of ' + data.location.weekStart;
+  const dates = DAYS.map((_, i) => addDays(data.location.weekStart, i));
+  const conflictIds = new Set(data.conflicts.flat());
+  const cell = (s, open) => `<div class="shift ${open ? 'open' : ''} ${conflictIds.has(s.id) ? 'conflict' : ''}">
+      ${s.start}–${s.end} <span class="role">${s.role}</span>
+      ${open ? `<br><select data-shift="${s.id}"><option value="">Assign…</option>${data.workers.map(w => `<option value="${w.id}">${w.name}</option>`).join('')}</select>` : ''}
+    </div>`;
+
+  let html = '<tr><th>Worker</th>' + dates.map((d, i) => `<th>${DAYS[i]}<br><span class="role">${d}</span></th>`).join('') + '<th>Hours</th></tr>';
+  for (const w of data.workers) {
+    const h = data.hours[w.id];
+    html += `<tr><td><strong>${w.name}</strong><br><span class="role">${w.roles.join(', ')}</span></td>` +
+      dates.map(d => '<td>' + data.shifts.filter(s => s.workerId === w.id && s.date === d).map(s => cell(s, false)).join('') + '</td>').join('') +
+      `<td class="hours ${h > w.maxWeeklyHours ? 'over' : ''}">${h} / ${w.maxWeeklyHours}</td></tr>`;
+  }
+  html += '<tr><td><strong>Open shifts</strong></td>' +
+    dates.map(d => '<td>' + data.shifts.filter(s => !s.workerId && s.date === d).map(s => cell(s, true)).join('') + '</td>').join('') + '<td></td></tr>';
+  document.getElementById('grid').innerHTML = html;
+
+  document.querySelectorAll('select[data-shift]').forEach(sel => sel.addEventListener('change', async () => {
+    if (!sel.value) return;
+    const res = await fetch(`/api/shifts/${sel.dataset.shift}/assign`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ workerId: sel.value }) });
+    const body = await res.json();
+    const msg = document.getElementById('msg');
+    if (res.ok) {
+      msg.className = 'msg ok';
+      msg.textContent = 'Assigned.' + (body.warnings.length ? ' Warning: ' + body.warnings.join('; ') : '');
+      render(body.schedule);
+    } else {
+      msg.className = 'msg err';
+      msg.textContent = 'Not assigned: ' + body.errors.join('; ');
+      sel.value = '';
+    }
+  }));
+}
+load();
+</script>
+</body>
+</html>
