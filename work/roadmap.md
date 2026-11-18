@@ -48,7 +48,7 @@ In rough order. What comes after v1 is decided at the phase 1 exit (D4).
 | **Open shift board** (WX-222 → project P-DMI-2, first issue [DMI-35](https://linear.app/happyfannybear/issue/DMI-35)) | Managers post shifts nobody is assigned to; eligible workers claim them. Out of v1. Re-scoped to reuse v1's eligibility, approval and notifications: "They share 70% of the plumbing" (Slack line 81). May help weekly active users (Marco's view, not data). | v1 GA; D4 |
 | Manager approval in the web app | Only if phase 1 shows manual-mode offers expiring for managers who work on the web (spec section 16) | Phase 1 data |
 | Pickup across locations | Out of v1. CrewCal has it (intent, "How competitors do it"). | v1 GA |
-| Custom auto-approve conditions | What's left of the old "auto-approve rules" item; v1 already approves automatically by default | Phase 1 data |
+| Custom auto-approve conditions | What's left of the old "auto-approve rules" item; v1 already has an automatic mode | Phase 1 data |
 | Two-way swaps (trade between two named workers) | Out of v1. Not needed to compete: CrewCal wins with post-and-claim (intent, "How competitors do it"). Add only if beta feedback asks for it. | Phase 1 data |
 | Labor forecasting | Unchanged from the old roadmap | Data team |
 
@@ -74,7 +74,7 @@ In rough order. What comes after v1 is decided at the phase 1 exit (D4).
 | Old roadmap / backlog item | Decision | Why |
 |---|---|---|
 | Next: **Shift swaps (v1)** (WX-221, "No spec yet") | **Replaced** by Hand off a shift (v1), Linear P-DMI-1. Close WX-221 as superseded and link it to the project. | Same problem, now with a spec and 15 tickets. v1 is post-and-claim (offer to all eligible coworkers), not a two-way trade. The two-way trade becomes its own Later item. |
-| Later: **Auto-approve rules for managers** | **Merged into v1** | Automatic approval is v1's default (spec UC-3A, BR-4). Only "custom conditions" is left, in Later. |
+| Later: **Auto-approve rules for managers** | **Merged into v1** | v1 has an automatic approval mode that each location can choose (spec UC-3A, BR-4). Only "custom conditions" is left, in Later. |
 | Later: **Schedule change history / audit** (WX-223) | **Split and moved up**: capture in Next, screen and export in Later | v1 already builds the base: hand-off event log (WX-301) and a source tag on every schedule change (WX-312). Demand grew: 3 accounts plus Harbor Foods (see Next). |
 | Next: **Open shift board** (WX-222) | **Kept, moved to Later**, re-scoped to build on v1 | Manager-posted shifts are out of v1 (spec section 2). It reuses v1's plumbing. |
 | Next: **Worker app performance on older Android** (WX-216) | **Moved behind** hand-off mobile work | Same engineer (Ana); see D1 |

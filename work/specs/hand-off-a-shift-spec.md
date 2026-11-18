@@ -32,12 +32,16 @@
     - hand-offs are off at every location by default; a manager switches them on (section 9, 13.2);
     - six v0.5 behaviors dropped in the migration are restored in OpenSpec;
     - binding rules moved from `design.md` into the OpenSpec specs;
-    - the intent is aligned with the spec.
+    - the intent is aligned with the spec;
+    - **no default approval mode:** the manager chooses automatic or manual when switching a location on (replaces "automatic by default" from v0.2);
+    - a taker withdrawing before manual approval is deferred to phase 2.
 
 ## 1. Summary
 A worker who can't work a shift offers it to eligible coworkers at the same location. The first eligible coworker to take it gets it:
-- **Automatically**, by default. The manager is notified.
-- **After the manager approves**, if the location has chosen to approve each hand-off.
+- **Automatically**, if the location chose automatic approval. The manager is notified.
+- **After the manager approves**, if the location chose to approve each hand-off.
+
+Each location's manager picks the mode when switching hand-offs on; there's no default.
 
 **Rules that keep it safe:**
 - nobody can take a shift that would put them over their weekly hour limit;
@@ -51,7 +55,7 @@ Until approval, the original worker keeps the shift and stays responsible for it
 | In v1 | Not in v1 |
 |---|---|
 | Offer a shift to all eligible coworkers at the same location | Two-way swaps |
-| Coworker takes it; approved automatically if eligible (default) or by the manager (location setting) | Open shifts posted by the manager |
+| Coworker takes it; approved automatically if eligible, or by the manager. The location chooses the mode when switching on; there's no default. | Open shifts posted by the manager |
 | Weekly-limit check: going over the limit means not eligible | Any overtime logic beyond that: daily overtime, splitting overnight hours across workweeks, counting hours at other locations (L1) |
 | Minors safeguard: birth date or "18 or older" tick on workers; under-18s can't take hand-offs | Age-band rules for minors (v2, after Legal) |
 | Manager alerts by **push and email**: evening digest, short-notice alerts, approval requests | **Minimum rest between shifts.** Locations under rest rules stay out of the rollout until Legal answers L2 and a later version adds the rule. |
@@ -104,7 +108,7 @@ AC 24 was already removed in v0.4.
 ## 9. Decisions and proposed defaults
 | Topic | v0.4 position | Status | Evidence for the exact value? |
 |---|---|---|---|
-| Approval | Automatic when eligible, manager notified; manual mode as a location setting | **PM decided** (both modes kept) | Mixed. Customers asked for approval (churn lines 5 and 13; SUP-4453, SUP-4465). "Or at least see it" (interview 01 line 20) supports notify-only. CrewCal offers both modes (`crewcal.md` line 13). |
+| Approval | Both modes kept, **no default**: the manager chooses automatic or manual when switching a location on (2026-11-18; replaces "automatic by default") | **PM decided** | Mixed. Customers asked for approval (churn lines 5 and 13; SUP-4453, SUP-4465). "Or at least see it" (interview 01 line 20) supports notify-only. CrewCal offers both modes (`crewcal.md` line 13). |
 | Overtime | Over the weekly limit = not eligible; no further overtime logic | **PM decided** | Yes: interview 01 line 20; SUP-4465 |
 | Manager channels | Push + email; manual approvals in the manager mobile app (reusing WX-212); no web inbox | **PM decided** | WX-212 is 60% done (`backlog.csv` line 6); transactional email exists (SUP-4418, SUP-4491) |
 | Minimum rest | Removed from v1; affected locations excluded from the rollout | **PM decided** | — |
@@ -165,7 +169,7 @@ Every schedule change now records its source (NFR-9).
 
 There's no evidence yet to set numeric targets. **Phase 1 of the rollout sets the baselines.** Until then, "success" means beating matched control accounts while every guardrail holds.
 
-**Riskiest assumption** (with automatic approval as the default): *coworkers take offered shifts before they expire, and managers trust automatic approvals.* Phase 1 is judged mainly on **fill rate, expiry rate and switches to manual mode**.
+**Riskiest assumption** (wording to be confirmed by the PM, see the intent review I-4): *coworkers take offered shifts before they expire, and managers trust automatic approvals.* Phase 1 is judged mainly on **fill rate, expiry rate and switches to manual mode**.
 
 | Metric | Definition (source) | Baseline | Target | Type |
 |---|---|---|---|---|
@@ -264,3 +268,4 @@ Moved in v0.6:
 | Does payroll export show the new assignee after a hand-off? Plans for Fair Workweek premium tooling | Integrations pod | Phase 1 |
 | Beta account list; what may be promised to prospects, incl. Harbor Foods | Aisha Karim + Tom Reyes | Phase 1 |
 | Effort and dates | Priya Nair | Planning |
+| A taker withdrawing while waiting for manual approval (today they stay on it until the manager decides or the offer expires) | PM + Sam Okoro | **Deferred to phase 2** (PM decision 2026-11-18) |

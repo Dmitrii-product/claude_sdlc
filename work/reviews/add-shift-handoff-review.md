@@ -173,6 +173,8 @@ Columns:
 | B8 (blocking 1) | Fixed as a migration defect | Binding rules moved into the specs: "Offer status…", "How hours are counted for hand-offs", three "Event fields" requirements, notification-recipient scenarios. `design.md` D1, D5 and D7 are marked as summaries. |
 | C1–C7 | Only critical gaps are highlighted to the PM; the rest is skipped for now | — |
 | D1, D2 | Update Linear | Project description (v0.7 + OpenSpec link, "SMB"), GA milestone, DMI-19, DMI-23 |
-| Open | The PM's phrase "managers who need it will switch on auto-approve" implies **manual approval by default**. That would reverse the v0.2 decision. Waiting for the PM to confirm. | — |
+| Approval default | **No default** (the third option): the manager chooses automatic or manual when switching a location on. Replaces "automatic by default" from v0.2. | OpenSpec "Approval mode per location" (+ scenario "Mode chosen when switching on"), proposal, `design.md` D8; product spec v0.7 sections 1, 2, 9; intent; WX-307; roadmap; Linear DMI-23 and the project description |
+| C1 | A taker withdrawing before manual approval is deferred to phase 2 | Product spec section 16; OpenSpec proposal Out of Scope; Linear issue in the Phase 2 milestone |
+| A6, C7 | Explained again to the PM; waiting for a decision | — |
 
 `openspec validate --all --strict` passes after the changes (7/7).

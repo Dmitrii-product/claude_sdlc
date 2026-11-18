@@ -27,7 +27,7 @@ When a worker can't make a shift, the hand-off happens outside ShiftNest, by tex
   - not the offerer;
   - 18 or older.
 - **Off by default:** a manager switches hand-offs on per location, after confirming every worker under 18 has a birth date entered.
-- **Approval:** automatic by default, or manual per location. Manual approval happens in the manager mobile app, and nobody may approve their own hand-off.
+- **Approval:** automatic or manual per location, with no default; the manager chooses when switching the location on. Manual approval happens in the manager mobile app, and nobody may approve their own hand-off.
 - **Offer lifecycle:**
   - offers expire 2 h before the shift;
   - the offerer can cancel;
@@ -57,6 +57,7 @@ When a worker can't make a shift, the hand-off happens outside ShiftNest, by tex
 - `attendance`: no-shows are attributed to the assignee at shift start, so they follow an approved hand-off. This area belongs to another team; its owner is to be confirmed (DMI-14, DMI-15).
 
 ## Out of Scope
+- A taker withdrawing before a manager approves (planned for phase 2, PM decision 2026-11-18).
 - Two-way swaps between two named workers.
 - Open shifts posted by the manager (Linear project "Open shift board").
 - Pickup across locations; custom auto-approve conditions; SMS.

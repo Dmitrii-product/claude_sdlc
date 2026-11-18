@@ -123,7 +123,7 @@ Managers get **push and email**; there's no web inbox in v1. The copy follows `p
 |---|---|---|---|
 | `handoff.enabled` flag | Account | ShiftNest staff | Turns the feature on. Off = kill switch: entry points hidden, open offers cancelled (`feature_disabled`). |
 | Location activation | Location | Manager or admin | **Off by default.** On after the minors confirmation; off cancels the location's open offers |
-| Approval mode | Location | Manager or admin | Automatic (default) or manual |
+| Approval mode | Location | Manager or admin | Automatic or manual; **no default**: chosen when the location is switched on |
 | Minimum app version | Global | Engineering | Older apps aren't notified or counted as eligible |
 
 ### D9. Placeholder timings

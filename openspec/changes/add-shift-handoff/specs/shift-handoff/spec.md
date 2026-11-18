@@ -1,5 +1,5 @@
 ## Purpose
-A worker who can't work a published shift offers it to eligible coworkers at the same location. The first eligible coworker to take it gets the shift. The hand-off is approved automatically by default, or by a manager if the location chooses manual approval.
+A worker who can't work a published shift offers it to eligible coworkers at the same location. The first eligible coworker to take it gets the shift. The hand-off is approved automatically or by a manager; each location's manager chooses which when switching hand-offs on.
 
 The product name is "Give away a shift"; "hand-off" is the internal name. IDs in brackets trace back to spec v0.5 (`work/specs/hand-off-a-shift-spec.md`, git history): BR = business rule, UC = use case, AC = acceptance criterion.
 
@@ -38,7 +38,12 @@ Hand-offs SHALL be off at every location by default. A manager or account admin 
 - **AND** a `location.handoff_settings_changed` event records who confirmed and when
 
 ### Requirement: Approval mode per location
-Each location SHALL have an approval mode: **automatic** (default) or **manual**. A change of mode MUST apply only to new takes; requests already TAKEN MUST keep the mode they started with. [BR-4, UC-7]
+Each location SHALL have an approval mode, **automatic** or **manual**, with no default. The manager MUST choose one when turning hand-offs on for the location, and can change it later. A change of mode MUST apply only to new takes; requests already TAKEN MUST keep the mode they started with. [BR-4, UC-7]
+
+#### Scenario: Mode chosen when switching on
+- **GIVEN** a location with hand-offs off
+- **WHEN** a manager turns hand-offs on
+- **THEN** they must choose "Approve hand-offs automatically" or "I approve each hand-off" before saving; neither option is preselected
 
 #### Scenario: Mode change with a pending request (AC 17)
 - **GIVEN** a request TAKEN under manual mode

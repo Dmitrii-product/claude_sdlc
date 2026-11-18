@@ -33,7 +33,7 @@ This is the main product reason multi-location customers leave, and it's the fea
 | | CrewCal "Shift Marketplace" | TeamTable | What it means for us |
 |---|---|---|---|
 | Flow | "Workers post shifts they can't work to a marketplace; eligible coworkers can claim them" (`crewcal.md` line 12) | A "request to trade" between two named workers (`teamtable.md` line 5) | Post-and-claim is what wins deals against us. A two-way trade isn't needed to compete. |
-| Approval | Auto-approve when same role and no overtime, or require approval (line 13); approval on mobile and web (line 22) | Manager approves on web only (line 5) | Automatic approval by default when the taker is eligible; manual approval per location, in the manager mobile app. Managers get push + email before anything expires (policy N3). No approval in the web app in v1. |
+| Approval | Auto-approve when same role and no overtime, or require approval (line 13); approval on mobile and web (line 22) | Manager approves on web only (line 5) | Automatic or manual approval per location, chosen by the manager when switching hand-offs on (no default); manual approval in the manager mobile app. Managers get push + email before anything expires (policy N3). No approval in the web app in v1. |
 | Who is eligible | "role match + overtime. No qualification/certification checks." (line 20) | Not documented | **Edge for us:** we already store roles and qualifications (line 32). Interview 05 line 13: "Pharmacists can't swap with cashiers, obviously, and people try." |
 | Record of the change | Claims "Every change is logged", but the trial shows only an activity feed with no export (line 16); no "initiated by" flag (line 23) | Not documented | **Edge for us:** record who initiated each change (policies C1, C2). Interview 02 line 21: "If your app is the place where swaps happen, your app becomes my compliance record." |
 | Reach | Pickup across locations (line 14) | Strong in 1–3 location businesses (`teamtable.md` line 6) | Cross-location later |
@@ -82,7 +82,7 @@ Hand-offs happen inside ShiftNest, so the schedule stays right without the manag
 - **Evidence risk:** two July churn notes cite CrewCal's marketplace before its stated August launch.
 
 ## Options considered
-1. **Hand off a shift (chosen).** The worker offers a shift to eligible coworkers, and the first eligible coworker to take it gets it. It's approved automatically by default, or by a manager if the location chooses manual approval.
+1. **Hand off a shift (chosen).** The worker offers a shift to eligible coworkers, and the first eligible coworker to take it gets it. It's approved automatically or by a manager; each location's manager chooses which when switching hand-offs on.
    - Covers give-away and the core of what CrewCal sells: $24,030 by name. That rises to as much as $45,390 if the "swap" and "coverage" notes also meant a hand-off.
    - Matches how current users describe the need (interviews 01 and 06, SUP-4453).
    - Builds the shared foundation for every later step.
@@ -94,7 +94,7 @@ Hand-offs happen inside ShiftNest, so the schedule stays right without the manag
 ## Open questions
 | Question | Who answers | Status |
 |---|---|---|
-| Always require approval, or approve automatically when the taker is eligible? | PM | **Decided (spec v0.2):** automatic by default, manual approval as a location setting |
+| Always require approval, or approve automatically when the taker is eligible? | PM | **Decided (2026-11-18):** both modes; no default, the manager chooses when switching a location on |
 | When does an offer expire, and who is told before it does? | Design (Marco) | **Decided (spec v0.3):** 2 h before the shift; offerer reminder, plus an evening digest and short-notice alerts for managers. Values are placeholders until WX-315. |
 | Offer to everyone eligible, let the worker pick one person, or both? | Design | **Decided:** everyone eligible |
 | Is it switched on by default? | PM | **Decided (2026-11-18):** off by default; a manager switches it on per location |
@@ -106,7 +106,7 @@ Hand-offs happen inside ShiftNest, so the schedule stays right without the manag
 - Two-way swaps
 - Manager-posted open shifts (the next step)
 - A board of all offered shifts; pickup across locations
-- Custom auto-approve conditions (v1 approves automatically whenever the taker is eligible)
+- Custom auto-approve conditions (v1's automatic mode approves whenever the taker is eligible)
 - Approving in the manager web app; a web inbox
 - Minimum rest between shifts (Legal L2); locations under rest rules stay out
 - SMS notifications

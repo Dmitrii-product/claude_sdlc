@@ -13,7 +13,7 @@ Locations opt in one by one (rollout control) and choose automatic or manual app
 - Settings page in the manager web app.
 - **Hand-offs are off at every location by default** (PM decision 2026-11-18).
 - Turning on requires "Every worker under 18 at this location has a birth date entered".
-- Approval mode: automatic (default) or "I approve each hand-off".
+- Approval mode: "Approve hand-offs automatically" or "I approve each hand-off". **No default:** the manager must choose one when turning hand-offs on (PM decision 2026-11-18).
 - Turning off cancels the location's open offers (`location_disabled`) and notifies the workers.
 - Every change logs `location.handoff_settings_changed`.
 
