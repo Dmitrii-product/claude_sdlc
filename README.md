@@ -99,7 +99,7 @@ inbox/                    ← RAW, MESSY evidence (read-only for Claude — enfo
   planning/                 roadmap, backlog, team capacity
 templates/                ← intent.md, spec.md, plan.md, ticket.md, decision-record.md
 work/                     ← YOUR outputs, one folder per artifact type, committed to git
-exercises/                ← 12 exercises (00–11) + coach-notes/ (answer keys — don't peek)
+exercises/                ← 12 exercises (00–11), openspec/ (OpenSpec track OS1–OS8) + coach-notes/ (answer keys — don't peek)
 app/                      ← tiny ShiftNest codebase (Node, no deps) for Build/Test/Deploy exercises
 .claude/
   settings.json             plugins + the evidence-protection hook
@@ -123,7 +123,7 @@ Why this shape works in real life too:
 cd app && npm test && npm start     # optional: see the app at http://localhost:3000
 ```
 
-1. Open `exercises/README.md` and start with **00**.
+1. Open `exercises/README.md` and start with **00**. For OpenSpec practice only, start with `exercises/openspec/README.md`.
 2. For each exercise: read the situation → work with Claude → save the deliverable in `work/` → commit → **`/coach NN`** → fix → commit.
 3. Don't read `exercises/coach-notes/` until you've been coached. The traps are the point.
 

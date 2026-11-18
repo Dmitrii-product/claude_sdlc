@@ -40,7 +40,7 @@ People: see `company/team.md`. Metric definitions: see `company/metrics.md`.
 | `inbox/` | **Raw, messy inputs** (interviews, tickets, surveys, Slack, metrics). May contain errors, duplicates, mis-tags and loud-but-unrepresentative voices — like real life. |
 | `templates/` | Team templates for PRDs, tickets, decision records. |
 | `work/` | The PM's outputs. Save every deliverable here, in the sub-folder the exercise names. |
-| `exercises/` | Practice tasks with rubrics. `exercises/README.md` is the index. `exercises/coach-notes/` = answer keys: only read them when running the `coach` skill. |
+| `exercises/` | Practice tasks with rubrics. `exercises/README.md` is the index; `exercises/openspec/` is the OpenSpec track (OS1–OS8, deliverables in `work/openspec/`). `exercises/coach-notes/` = answer keys: only read them when running the `coach` skill. |
 | `app/` | A tiny slice of the ShiftNest codebase (Node.js, no dependencies) used in build exercises. |
 | `openspec/` | System behavior in OpenSpec format. `specs/` = how the system behaves today (practice baselines, partly mocked); `changes/` = proposed changes (proposal, design, tasks, spec deltas). Check with `openspec validate --all --strict`. |
 | `.claude/skills/` | Workflow skills: `coach`, `spec-review`, `spec-to-tickets`, `roleplay`, `release-notes`. Policy skills (org rules every spec must follow): `policy-compliance`, `policy-privacy`, `policy-ux-writing`. OpenSpec skills (installed by `openspec init`, linked from `.agents/skills/`): `openspec-propose`, `-explore`, `-apply-change`, `-update-change`, `-sync-specs`, `-archive-change`. |
