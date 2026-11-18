@@ -143,7 +143,7 @@ These values are PROPOSED and should be configuration, not code, so WX-315 can c
 - **Weekly hours:** counted per start week and per location only, with no daily overtime (BR-11, Legal L1). This is an accepted v1 limitation.
 - **Ana is the only mobile engineer:**
   - manual approval reuses the WX-212 screen;
-  - fallback: manual mode moves to phase 2 (Q1 decision record, D1).
+  - plan B (PM, 2026-11-18): if WX-309 isn't ready for phase 1, or managers don't approve in time, switch to automatic approval only and revise the requirements (`shift-handoff`: approval mode, manual approval, no self-approval).
 - **Event storage:** Platform's `audit_events` may slip, which means a migration later. *Mitigation:* the fallback table uses the same fields.
 
 ## Open Questions

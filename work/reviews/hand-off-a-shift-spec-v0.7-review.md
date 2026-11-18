@@ -78,3 +78,11 @@ The specs agree with each other and with the intent. Two problems came from the 
 | 24 | Manager email requirement assumes the channel can do it | spec-review (OpenSpec) | Wei Zhang | WX-311 answers first | Open |
 | 25 | Offerer and approval reminders can fire at the moment of offering | spec-review v0.7 | Sam Okoro | Minimum offer age before a reminder | Open |
 | 26 | No-show guardrail is blind for accounts without clock-in | spec-review (OpenSpec) | Lena Fischer + Aisha Karim | PM to decide: require clock-in for beta accounts | Open |
+
+## 5. PM decisions (2026-11-18)
+| Issue | Decision | Applied in |
+|---|---|---|
+| Blocking 1 (metrics) | No new decision metric. Analyze after launch from the events: report by approval mode and split expiries (untaken vs waiting for approval). | Product spec section 12; WX-316 + Linear DMI-33 |
+| Blocking 2 (fallback) | Keep manual approval in v1 (the manager chooses the mode). Plan B: automatic approval only, with the requirements revised then. Triggers: WX-309 not ready, or managers not approving in time. | Product spec section 9; OpenSpec `design.md` Risks; roadmap risks |
+| Section 15 rows | Added as 17–26 | Product spec section 15 |
+| Still open | Engineering, design and data items in section 3; clock-in for beta accounts (row 26) | — |

@@ -35,6 +35,8 @@
     - the intent is aligned with the spec;
     - **no default approval mode:** the manager chooses automatic or manual when switching a location on (replaces "automatic by default" from v0.2);
     - a taker withdrawing before manual approval is deferred to phase 2.
+    - **plan B for approval:** automatic approval only, if manual approval isn't ready or managers don't approve in time (section 9);
+    - phase-1 results are read by approval mode, with expiries split into untaken vs waiting for approval (section 12);
     - **riskiest assumption** fixed as "Coworkers take offered shifts in the app before the offer expires" (section 12), and used the same way in the intent, OpenSpec and tickets.
 
 ## 1. Summary
@@ -115,6 +117,7 @@ AC 24 was already removed in v0.4.
 | Minimum rest | Removed from v1; affected locations excluded from the rollout | **PM decided** | — |
 | Minors | `birth_date` + "18 or older" tick; under-18s can't take; activation confirmation; new workers need one or the other | **PM decided**; Legal to confirm (L5) | The data model has no such field today (`app/src/schedule.js` line 6; `app/data/seed.json` workers) |
 | Shift changed or location switched off | Cancel open offers | **PM decided** | — |
+| Plan B for approval | Keep manual approval in v1 (managers choose the mode). if manual approval (WX-309) can't be ready for phase 1, or phase 1 shows managers don't approve in time (requests expiring while waiting for approval), switch to automatic approval only and revise the requirements then. | **PM decided 2026-11-18** | Triggers: Ana's capacity (Q1 decision record, D1) or phase-1 data |
 | On by default? | Off at every location by default; a manager or admin switches it on, after the minors confirmation. At GA the account flag is on for Pro and Business. | **PM decided 2026-11-18** | The minors safeguard needs a manager's confirmation per location (BR-16); single-location owners don't want it (interview 04 line 9) |
 | Self-approval | Not allowed; manual-mode requests go to other managers and admins (BR-17) | **PM decided** | — |
 | Outcome metric | Count manager-made after-publish edits only; tag every change with its source | **PM asked for a proposal**; this is it (section 12) | Definition in `company/metrics.md` line 10 |
@@ -172,6 +175,8 @@ There's no evidence yet to set numeric targets. **Phase 1 of the rollout sets th
 
 **Riskiest assumption** (PM decision 2026-11-18): *Coworkers take offered shifts in the app before the offer expires.* If they don't, offers expire and the original worker still has to go in, however well approval works. Phase 1 is judged mainly on **fill rate and expiry rate**. Approval-mode changes and, in manual locations, time to approval are watched as secondary signals.
 
+**Reading the results (PM, 2026-11-18):** every phase-1 metric is reported by approval mode, and expiries are split into "nobody took it" and "taken, waiting for approval". The events already carry what's needed (`handoff.taken`, `approval_mode`, `handoff.expired`). This keeps slow approvals from looking like coworkers not taking shifts.
+
 | Metric | Definition (source) | Baseline | Target | Type |
 |---|---|---|---|---|
 | **Manager-made after-publish edits per location per week** | Schedule changes after publishing with `source = manager_edit` ÷ active locations (warehouse) | ≈ 5.2. Today every after-publish edit is manager-made (`weekly-metrics.csv`, weeks of Oct 19 – Nov 9: 5.16–5.25). | Lower than matched control | **Outcome** |
@@ -202,7 +207,7 @@ Feature flag (kill switch), location activation, approval mode and minimum app v
 | Phase | Who | Length | Entry criteria | Exit criteria |
 |---|---|---|---|---|
 | **0. Internal** | ShiftNest test accounts | 1 week | WX-215 fixed; WX-212 approval screen finished; manager email works; all acceptance criteria pass in staging | Event integrity 100%; no S1/S2 bugs open |
-| **1. Closed beta** | About 20 Pro accounts with 3–12 locations (PROPOSED size), hand-picked, plus matched control accounts. Start with current customers who asked for this: Casa Verde, Bao Down, Tandoor Express, Greenleaf Grocers, FitHub Studios (support tickets), and Daybreak Coffee's non-Seattle locations. Mix of automatic and manual mode. | 3–4 weeks | Phase 0 passed. WX-210 shipped and Android push delivery back to ≈ 97% (its August level, Slack line 54). Minors confirmation done per location. Source tagging live in the warehouse (NFR-9). Support briefed ≥ 1 week ahead (`team.md` line 27). L5, L6 and L8 answered. **No locations under rest or predictive-scheduling rules.** | All guardrails held. Fill rate, expiry rate, time to fill and approval-mode changes measured, and GA targets set from them. |
+| **1. Closed beta** | About 20 Pro accounts with 3–12 locations (PROPOSED size), hand-picked, plus matched control accounts. Start with current customers who asked for this: Casa Verde, Bao Down, Tandoor Express, Greenleaf Grocers, FitHub Studios (support tickets), and Daybreak Coffee's non-Seattle locations. Each location's manager chooses the approval mode; results are reported by mode. | 3–4 weeks | Phase 0 passed. WX-210 shipped and Android push delivery back to ≈ 97% (its August level, Slack line 54). Minors confirmation done per location. Source tagging live in the warehouse (NFR-9). Support briefed ≥ 1 week ahead (`team.md` line 27). L5, L6 and L8 answered. **No locations under rest or predictive-scheduling rules.** | All guardrails held. Fill rate, expiry rate, time to fill and approval-mode changes measured, and GA targets set from them. |
 | **2. Open beta** | Any Pro or Business account with 2+ locations can opt in through Customer Success. Predictive-scheduling locations join once L3 is answered. Locations under rest rules stay out (L2; minimum rest isn't in v1). | 4 weeks | Phase 1 exit met; targets set | Beta beats matched control on manager-made edits per location; guardrails held; targets met |
 | **3. GA** | The account flag is on for all Pro and Business accounts; Starter gets it on request, because single-location owners don't need it (interview 04 line 9). **Every location stays off until a manager switches it on** (after the minors confirmation). Locations under rest rules stay out. | — | Phase 2 exit met; L1, L4 and L7 answered; Legal and Privacy sign-off | — |
 
@@ -253,6 +258,16 @@ Moved in v0.6:
 | 14 | Names unavailable in the 3-year log after a worker is deleted | spec-review v0.3 | Kenji Mori + Raj Patel | Keep minimal identity for the retention period (proposed) | Open; L8 |
 | 15 | Approval and settings permissions undefined (incl. shift leads) | spec-review v0.3 | Raj Patel + PM | Define roles; enforce on the server | Open |
 | 16 | A shift lead could approve a hand-off they offered or took | spec-review v0.4 | PM | Nobody can approve their own hand-off (BR-17, AC 30–31) | Resolved |
+| 17 | Phase-1 metrics could mix coworker and manager behavior | spec-review v0.7 | Lena Fischer + PM | Report by approval mode; split expiries into untaken vs waiting for approval (section 12) | Resolved (PM) |
+| 18 | Capacity fallback contradicted "no default approval mode" | spec-review v0.7 | PM + Priya Nair | Plan B: automatic only, requirements revised then (section 9) | Resolved (PM) |
+| 19 | Binding rules sat only in OpenSpec `design.md` | spec-review (OpenSpec) | PM | Moved into the spec requirements | Resolved |
+| 20 | A taker can't withdraw while waiting for manual approval | spec-review (OpenSpec) | PM + Sam Okoro | Deferred to phase 2 (DMI-46) | Deferred |
+| 21 | Offerer or taker removed while an offer is open | spec-review (OpenSpec) | PM | Not covered in v1 | Accepted gap |
+| 22 | Manager edits don't store a full change record (C1) | policy-compliance | Nadia Haddad | Schedule change history project (DMI-34) | Accepted; tracked |
+| 23 | Baseline OpenSpec specs for today's system are mocked | spec-review (OpenSpec) | Owners of each area | Confirm before the first archive | Open |
+| 24 | Manager email requirement assumes the channel can do it | spec-review (OpenSpec) | Wei Zhang | WX-311 answers first | Open |
+| 25 | Offerer and approval reminders can fire at the moment of offering | spec-review v0.7 | Sam Okoro | Minimum offer age before a reminder | Open |
+| 26 | No-show guardrail is blind for accounts without clock-in | spec-review (OpenSpec) | Lena Fischer + Aisha Karim | Require clock-in for beta accounts? | Open: PM to decide |
 
 ## 16. Open questions and dependencies on other teams
 | Question / ask | Who | Blocks |

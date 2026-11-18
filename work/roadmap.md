@@ -177,7 +177,7 @@ In rough order. What comes after v1 is decided at the phase 1 exit (D4).
 ## Risks and dependencies
 | Risk | Effect | Owner | Mitigation |
 |---|---|---|---|
-| Ana is the single mobile engineer | Beta date slips | Priya | D1 order; WX-309 fallback |
+| Ana is the single mobile engineer | Beta date slips | Priya | D1 order; plan B: automatic approval only, requirements revised then (PM, 2026-11-18) |
 | FCM migration slips, or Android delivery doesn't recover to ≈ 97% | Phase 1 can't start (spec 13.2) | Wei | Start in sprint 24; track delivery weekly |
 | Platform answers (roles, flags, `audit_events`) arrive late | WX-307, WX-309 and WX-313 blocked; no audit storage | Raj | Fallback table for events (NFR-7); ask for dates this week (DMI-8, 9, 10) |
 | Legal L5, L6, L8 not answered before the beta | Phase 1 can't start | Nadia, Kenji | Send the questions now (DMI-12, 13) |

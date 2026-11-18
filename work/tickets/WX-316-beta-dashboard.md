@@ -11,7 +11,8 @@
 Phase gates are decided on these numbers.
 
 ## What
-- Dashboard: manager-made after-publish edits per location (outcome), total changes, share via hand-off, fill rate, expiry rate, switches to manual, time to fill, adoption.
+- Dashboard: manager-made after-publish edits per location (outcome), total changes, share via hand-off, fill rate, expiry rate, approval-mode changes, time to fill, adoption.
+- **Report every metric by approval mode, and split expiries into "nobody took it" vs "taken, waiting for approval"** (PM, 2026-11-18).
 - Guardrails: no-shows, zero over-limit approvals, zero minors, zero self-approvals, 100% event integrity.
 - Analytics event names (`shift_swap_*` vs `shift_handoff_*`), IDs only.
 - Matched control group with CS (DMI-16); sample-size check for ~20 accounts over 3–4 weeks.
