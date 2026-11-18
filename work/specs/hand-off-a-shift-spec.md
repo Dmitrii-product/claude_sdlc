@@ -1,6 +1,6 @@
 # Spec: Hand off a shift (v1)
 
-- **Intent:** [`work/intents/hand-off-a-shift-intent.md`](../intents/hand-off-a-shift-intent.md) · **Product owner:** PM, Workforce Experience · **Version:** v0.6 · **Status:** draft
+- **Intent:** [`work/intents/hand-off-a-shift-intent.md`](../intents/hand-off-a-shift-intent.md) · **Product owner:** PM, Workforce Experience · **Version:** v0.7 · **Status:** draft
 - **Reviews:** [v0.2 review](../reviews/hand-off-a-shift-spec-review.md) · [v0.3 review](../reviews/hand-off-a-shift-spec-v0.3-review.md) · [v0.4 review](../reviews/hand-off-a-shift-spec-v0.4-review.md)
 - **Linear (epic):** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Tickets:** [`work/tickets/README.md`](../tickets/README.md), which maps every Linear issue to its ticket file
 - **System behavior (OpenSpec):** [`openspec/changes/add-shift-handoff/`](../../openspec/changes/add-shift-handoff/): proposal, design, tasks and spec deltas. Validated with `openspec validate --strict`. **This document keeps the product side:** why, scope, decisions, legal, policy, metrics, rollout, concerns and open questions.
@@ -28,6 +28,11 @@
     - Use cases, state model, business rules, notifications, acceptance criteria and NFRs (sections 4–8 and 14) now live in `openspec/changes/add-shift-handoff/`, with their IDs kept. The table in section 4 maps every ID.
     - The overnight-overlap fix is its own change, `fix-overnight-shift-overlap`.
     - The v0.5 text is in git history (commit `9e0e8a4`).
+  - **v0.7 (PM decisions, 2026-11-18, after the OpenSpec review):**
+    - hand-offs are off at every location by default; a manager switches them on (section 9, 13.2);
+    - six v0.5 behaviors dropped in the migration are restored in OpenSpec;
+    - binding rules moved from `design.md` into the OpenSpec specs;
+    - the intent is aligned with the spec.
 
 ## 1. Summary
 A worker who can't work a shift offers it to eligible coworkers at the same location. The first eligible coworker to take it gets it:
@@ -105,6 +110,7 @@ AC 24 was already removed in v0.4.
 | Minimum rest | Removed from v1; affected locations excluded from the rollout | **PM decided** | — |
 | Minors | `birth_date` + "18 or older" tick; under-18s can't take; activation confirmation; new workers need one or the other | **PM decided**; Legal to confirm (L5) | The data model has no such field today (`app/src/schedule.js` line 6; `app/data/seed.json` workers) |
 | Shift changed or location switched off | Cancel open offers | **PM decided** | — |
+| On by default? | Off at every location by default; a manager or admin switches it on, after the minors confirmation. At GA the account flag is on for Pro and Business. | **PM decided 2026-11-18** | The minors safeguard needs a manager's confirmation per location (BR-16); single-location owners don't want it (interview 04 line 9) |
 | Self-approval | Not allowed; manual-mode requests go to other managers and admins (BR-17) | **PM decided** | — |
 | Outcome metric | Count manager-made after-publish edits only; tag every change with its source | **PM asked for a proposal**; this is it (section 12) | Definition in `company/metrics.md` line 10 |
 | Offer and expiry timing | Offers until 4 h before start; expiry 2 h before start | Proposed | **No.** Placeholders; validate with Marco and 3–5 managers |
@@ -193,7 +199,7 @@ Feature flag (kill switch), location activation, approval mode and minimum app v
 | **0. Internal** | ShiftNest test accounts | 1 week | WX-215 fixed; WX-212 approval screen finished; manager email works; all acceptance criteria pass in staging | Event integrity 100%; no S1/S2 bugs open |
 | **1. Closed beta** | About 20 Pro accounts with 3–12 locations (PROPOSED size), hand-picked, plus matched control accounts. Start with current customers who asked for this: Casa Verde, Bao Down, Tandoor Express, Greenleaf Grocers, FitHub Studios (support tickets), and Daybreak Coffee's non-Seattle locations. Mix of automatic and manual mode. | 3–4 weeks | Phase 0 passed. WX-210 shipped and Android push delivery back to ≈ 97% (its August level, Slack line 54). Minors confirmation done per location. Source tagging live in the warehouse (NFR-9). Support briefed ≥ 1 week ahead (`team.md` line 27). L5, L6 and L8 answered. **No locations under rest or predictive-scheduling rules.** | All guardrails held. Fill rate, expiry rate, time to fill and switches to manual measured, and GA targets set from them. |
 | **2. Open beta** | Any Pro or Business account with 2+ locations can opt in through Customer Success. Predictive-scheduling locations join once L3 is answered. Locations under rest rules stay out (L2; minimum rest isn't in v1). | 4 weeks | Phase 1 exit met; targets set | Beta beats matched control on manager-made edits per location; guardrails held; targets met |
-| **3. GA** | All Pro and Business accounts, except locations under rest rules. Starter is opt-in (off by default), because single-location owners don't need it (interview 04 line 9). | — | Phase 2 exit met; L1, L4 and L7 answered; Legal and Privacy sign-off | — |
+| **3. GA** | The account flag is on for all Pro and Business accounts; Starter gets it on request, because single-location owners don't need it (interview 04 line 9). **Every location stays off until a manager switches it on** (after the minors confirmation). Locations under rest rules stay out. | — | Phase 2 exit met; L1, L4 and L7 answered; Legal and Privacy sign-off | — |
 
 **13.3 Stop criteria**
 - **Kill switch, any phase:**

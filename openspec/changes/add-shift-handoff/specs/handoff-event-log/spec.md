@@ -44,8 +44,24 @@ Events MUST carry IDs only. They MUST NOT contain names, phone numbers, birth da
 - **WHEN** `handoff.offered` is written
 - **THEN** the event contains no note text and no names
 
-### Requirement: Event content
-Each hand-off event SHALL include every field listed in `design.md` (D5). These include the shift, `from_worker_id`, `to_worker_id`, `actor_user_id`, `actor_type`, `approval_mode`, `status_from`, `status_to` and `to_worker_week_hours_after`. [Spec v0.5 section 14, policies C1, C4]
+### Requirement: Event fields: event and scope
+Each hand-off event SHALL include `event_id`, `event_type`, `occurred_at` (UTC), `handoff_id`, `account_id`, `location_id`, `location_timezone` and `schema_version`. [Spec v0.5 section 14, policy C1]
+
+#### Scenario: Grouping one offer's events
+- **GIVEN** an offer that was taken and approved
+- **WHEN** its events are read
+- **THEN** they share one `handoff_id`, and each has its own `event_id` and a UTC `occurred_at`
+
+### Requirement: Event fields: shift and people
+Each hand-off event SHALL include `shift_id`, `shift_start`, `shift_end`, `shift_role`, `from_worker_id`, `to_worker_id` (empty until taken), `actor_user_id` and `actor_type` (`worker`, `manager` or `system`). [Spec v0.5 section 14, policy C1]
+
+#### Scenario: Offer before anyone takes it
+- **GIVEN** a new offer
+- **WHEN** `handoff.offered` is written
+- **THEN** `to_worker_id` is empty, `actor_type = worker` and `actor_user_id` is the offerer
+
+### Requirement: Event fields: decision and safeguards
+Each hand-off event SHALL include `status_from`, `status_to`, `approval_mode` (`auto` or `manual`; empty before approval), `cancel_reason`, `reminder_type`, `to_worker_week_hours_after` and `client` (`ios`, `android`, `web` or `system`). [Spec v0.5 section 14, policies C1, C4]
 
 #### Scenario: Automatic approval event
 - **GIVEN** an automatic hand-off from Keisha T. to Diego M.

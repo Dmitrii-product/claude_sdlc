@@ -23,6 +23,8 @@
 ## Decisions
 
 ### D1. State model
+This table is a summary for engineers. The binding rules are in `specs/shift-handoff` ("Offer status and simultaneous actions").
+
 | From | Event | To | Who |
 |---|---|---|---|
 | — | offer | OFFERED | Offerer |
@@ -53,7 +55,7 @@ Eligibility calls the same role, availability and overlap checks as `validateAss
 
 Age is a new check, against the worker's age on the shift date.
 
-**Weekly-hours limitations accepted for v1** (BR-11, Legal L1):
+**Weekly-hours limitations accepted for v1** (binding in `specs/shift-handoff`, "How hours are counted for hand-offs"; BR-11, Legal L1):
 - hours count toward the week the shift starts in, so an overnight shift counts in full in its start day's week, with no split at the workweek boundary;
 - hours at the account's other locations aren't counted;
 - there's no daily overtime.
@@ -62,6 +64,8 @@ Age is a new check, against the worker's age on the shift date.
 In automatic mode, the take, the reassignment and both events are one transaction (`handoff-event-log`, "Events are written with the change"). There's no window where a shift is TAKEN but unassigned.
 
 ### D5. Event log storage [NFR-7]
+The field list below is a summary. The binding field requirements are in `specs/handoff-event-log`.
+
 Write to Platform's shared `audit_events` table if it's ready in Q1 (Slack line 20; DMI-8). Otherwise, write to a Workforce table with the same fields, and migrate later.
 
 | Field | Example | Why |
@@ -93,6 +97,8 @@ Write to Platform's shared `audit_events` table if it's ready in Q1 (Slack line 
 | Offerer note | Offer record | Context for the manager | Managers only | 90 days after the final state (PROPOSED) |
 
 ### D7. Notifications and copy
+The recipients are binding in `specs/shift-handoff`; the copy below is example text for Marco to finalize.
+
 Managers get **push and email**; there's no web inbox in v1. The copy follows `policy-ux-writing`, and Marco Rossi owns the final wording (WX-315).
 
 | When | Who | Channel | Example (≤ 90 characters, day + local time) |
@@ -116,7 +122,7 @@ Managers get **push and email**; there's no web inbox in v1. The copy follows `p
 | Control | Level | Who changes it | Effect |
 |---|---|---|---|
 | `handoff.enabled` flag | Account | ShiftNest staff | Turns the feature on. Off = kill switch: entry points hidden, open offers cancelled (`feature_disabled`). |
-| Location activation | Location | Manager or admin | On after the minors confirmation; off cancels the location's open offers |
+| Location activation | Location | Manager or admin | **Off by default.** On after the minors confirmation; off cancels the location's open offers |
 | Approval mode | Location | Manager or admin | Automatic (default) or manual |
 | Minimum app version | Global | Engineering | Older apps aren't notified or counted as eligible |
 

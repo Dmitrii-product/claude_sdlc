@@ -24,7 +24,12 @@ Coworkers on app versions without hand-offs MUST NOT be notified of offers or co
 - **THEN** they aren't notified and aren't counted in the offerer's "who can take it" list
 
 ### Requirement: Location activation
-A manager or account admin SHALL turn hand-offs on or off per location, in the manager web app. Before turning hand-offs on, the manager MUST confirm "Every worker under 18 at this location has a birth date entered", and the system MUST store who confirmed and when. [UC-7, BR-16]
+Hand-offs SHALL be off at every location by default. A manager or account admin turns them on or off per location, in the manager web app. Before turning hand-offs on, the manager MUST confirm "Every worker under 18 at this location has a birth date entered", and the system MUST store who confirmed and when. [UC-7, BR-16]
+
+#### Scenario: Off by default
+- **GIVEN** an account whose `handoff.enabled` flag was just turned on
+- **WHEN** a worker at any of its locations opens one of their shifts
+- **THEN** "Give away this shift" isn't available until a manager turns hand-offs on for that location
 
 #### Scenario: Activation needs the minors confirmation (AC 20)
 - **GIVEN** a location without the minors confirmation
@@ -72,6 +77,14 @@ Creating an offer MUST set its status to OFFERED and set its expiry time. [BR-1,
 - **WHEN** anyone tries to create a second offer for it
 - **THEN** the second offer is refused
 
+### Requirement: Offerer sees who can take the shift
+Before confirming an offer, the offerer SHALL see how many coworkers can take the shift right now, each shown as first name, last initial and role. [UC-1, BR-9]
+
+#### Scenario: Offerer sees who can take it
+- **GIVEN** a shift that Diego M. and Sofia R. are eligible to take
+- **WHEN** its worker taps "Give away this shift"
+- **THEN** the app shows "2 coworkers can take this shift" with "Diego M. · barista" and "Sofia R. · barista", and no hours or contact details
+
 ### Requirement: Optional note for the manager
 The offerer MUST NOT be required to give a reason. They MAY add a note, which SHALL be visible to managers only and deleted 90 days after the offer reaches a final state (PROPOSED; Kenji Mori to confirm). [BR-8, policies P2, P6]
 
@@ -118,7 +131,7 @@ Eligibility MUST be recalculated each time the list of offers is shown, when a c
 - **AND** the status stays OFFERED
 
 ### Requirement: Weekly hour limit for hand-offs
-A coworker MUST NOT be eligible if taking the shift would put them over their weekly hour limit (40 hours unless a lower limit is set). There is no overtime approval path for hand-offs, unlike direct manager assignment, where going over is only a warning. Hours are counted as in `shift-assignment`. The v1 limitations are in `design.md` (D3). [BR-2e, BR-11, policy C4, Legal L1]
+A coworker MUST NOT be eligible if taking the shift would put them over their weekly hour limit (40 hours unless a lower limit is set). There is no overtime approval path for hand-offs, unlike direct manager assignment, where going over is only a warning. Hours are counted as described in "How hours are counted for hand-offs". [BR-2e, policy C4, Legal L1]
 
 #### Scenario: Close to the limit (AC 1)
 - **GIVEN** a coworker scheduled for 36 hours with a 40-hour limit
@@ -136,8 +149,16 @@ A coworker MUST NOT be eligible if taking the shift would put them over their we
 - **WHEN** they tap "Take this shift"
 - **THEN** the take is refused and nothing is approved
 
+### Requirement: How hours are counted for hand-offs
+Hours SHALL count toward the week the shift starts in, so an overnight shift counts in full in its start day's week. In v1, hours at the account's other locations and daily overtime are not counted. This is an accepted limitation. [BR-11, Legal L1]
+
+#### Scenario: Overnight shift at the end of the week
+- **GIVEN** a coworker with 34 hours this week and a 40-hour limit
+- **WHEN** an 8-hour shift from Sunday 22:00 to Monday 06:00 is offered
+- **THEN** all 8 hours count toward this week, so they aren't eligible
+
 ### Requirement: Minors can't take hand-offs
-A worker who is under 18 on the shift date, by their birth date, MUST NOT be eligible to take a hand-off. So MUST a worker with neither a birth date nor the "18 or older" tick (`worker-profile`). A minor SHALL still be able to give away their own shifts. [BR-2h, BR-16, policy C7, Legal L5]
+A worker who is under 18 on the shift date, by their birth date, MUST NOT be eligible to take a hand-off. So MUST a worker with neither a birth date nor the "18 or older" tick (`worker-profile`). A minor SHALL still be able to give away their own shifts, and managers SHALL still assign minors directly under the `shift-assignment` rules, as today. [BR-2h, BR-16, policy C7, Legal L5]
 
 #### Scenario: 17 on the shift date (AC 18)
 - **GIVEN** a worker who is 17 on the shift date
@@ -150,13 +171,23 @@ A worker who is under 18 on the shift date, by their birth date, MUST NOT be eli
 - **WHEN** they offer their own shift
 - **THEN** the offer is created normally
 
+#### Scenario: Manager still assigns a minor directly
+- **GIVEN** a 17-year-old barista with no conflicting shift
+- **WHEN** a manager assigns them a barista shift in the schedule
+- **THEN** the assignment follows the `shift-assignment` rules, as today
+
 #### Scenario: No age information (AC 27)
 - **GIVEN** an existing worker with neither a birth date nor the "18 or older" tick (e.g. imported)
 - **WHEN** offers are listed
 - **THEN** that worker isn't shown as eligible and can't take
 
 ### Requirement: Taking an offered shift
-An eligible coworker SHALL take an offer by an explicit action ("Take this shift"); nobody is ever reassigned silently. The take MUST set the status to TAKEN and remove the offer from other coworkers' lists. The first valid take MUST win. [UC-2, BR-3, policy C3]
+An eligible coworker SHALL take an offer by an explicit action ("Take this shift"); nobody is ever reassigned silently. Before taking, the coworker SHALL see the shift's day, time, role and location, and whose shift it is (first name + last initial). The take MUST set the status to TAKEN and remove the offer from other coworkers' lists. The first valid take MUST win. [UC-2, BR-3, policy C3]
+
+#### Scenario: What the coworker sees
+- **GIVEN** Keisha T.'s offered barista shift on Sat Nov 28, 1:00–9:00 PM at Harbor St
+- **WHEN** an eligible coworker opens the offer
+- **THEN** they see "Sat Nov 28, 1:00–9:00 PM · barista · Harbor St · Keisha T.'s shift" and a "Take this shift" button
 
 #### Scenario: Two coworkers take at once (AC 6)
 - **GIVEN** two eligible coworkers
@@ -202,6 +233,7 @@ In manual mode, a TAKEN request SHALL wait for a manager's or account admin's de
 - **WHEN** a manager declines
 - **THEN** the status becomes DECLINED and the offerer keeps the shift
 - **AND** the offerer and taker are told "Not approved. Your Sat Nov 28 shift is still yours."
+- **AND** the offerer can offer the shift again, which creates a new offer
 
 ### Requirement: No self-approval
 Nobody SHALL approve or decline a hand-off they offered or took. In manual mode, the request MUST go to the location's other managers and to account admins. If nobody else can approve, the offerer MUST be warned when offering, and an unapproved request expires normally. Automatic mode is unaffected. [BR-17, policies C1, C2]
@@ -220,13 +252,14 @@ Nobody SHALL approve or decline a hand-off they offered or took. In manual mode,
 - **AND** if it's taken and nobody approves, it expires at the normal time
 
 ### Requirement: Offer expiry
-An offer still OFFERED, or still TAKEN in manual mode, SHALL expire 2 hours before the shift starts (PROPOSED). Expiry MUST set the status to EXPIRED, and MUST tell the offerer that the shift is still theirs. [BR-7, UC-4]
+An offer still OFFERED, or still TAKEN in manual mode, SHALL expire 2 hours before the shift starts (PROPOSED). Expiry MUST set the status to EXPIRED. It MUST tell the offerer that the shift is still theirs, and tell the location's managers (push) and any taker. [BR-7, UC-4]
 
 #### Scenario: Nobody took it in time (AC 10)
 - **GIVEN** a shift starting at 15:00 with an open offer
 - **WHEN** 13:00 arrives without approval
 - **THEN** the status is EXPIRED
 - **AND** the offerer is told "Nobody could take your Sat Nov 28 shift in time. It's still yours."
+- **AND** the managers, and the taker if someone took it in manual mode, are told the offer expired
 - **AND** `handoff.expired` is logged
 
 ### Requirement: Offerer cancels
@@ -261,7 +294,12 @@ When hand-offs are turned off for a location, every open offer there MUST be can
 - **AND** offers at the account's other locations are not affected
 
 ### Requirement: Offer status and simultaneous actions
-Each offer SHALL be in exactly one status: OFFERED, TAKEN, APPROVED, DECLINED, CANCELLED or EXPIRED. It MUST change status only through the transitions in `design.md` (state model). APPROVED, DECLINED, CANCELLED and EXPIRED are final. When two actions race (e.g. cancel and approve, or take and expiry), the first committed change MUST win. The other action MUST get "This offer is no longer available", and MUST change and log nothing. [Spec v0.5 section 5, BR-3]
+Each offer SHALL be in exactly one status. OFFERED MAY become TAKEN, CANCELLED or EXPIRED; TAKEN MAY become APPROVED, DECLINED, CANCELLED or EXPIRED. APPROVED, DECLINED, CANCELLED and EXPIRED are final. When two actions race (e.g. cancel and approve, or take and expiry), the first committed change MUST win. The other action MUST get "This offer is no longer available", and MUST change and log nothing. [Spec v0.5 section 5, BR-3]
+
+#### Scenario: No change after a final state
+- **GIVEN** an EXPIRED offer
+- **WHEN** a coworker tries to take it
+- **THEN** they see "This offer is no longer available" and nothing changes
 
 #### Scenario: Cancel and approve at the same moment (AC 26)
 - **GIVEN** a TAKEN request in manual mode
@@ -278,12 +316,23 @@ In any screen or notification shown to a worker, other workers SHALL appear only
 - **THEN** no other worker's phone number, hours, birth date or note is visible
 
 ### Requirement: Hand-off notifications
-The system SHALL notify only the people each step affects. The triggers, recipients and example copy are in `design.md` (D7). Every push MUST say what changed and what to do next, in under 90 characters, with the day and the location's local time. Non-urgent pushes MUST be batched, at most 1 per worker per hour. Offers for shifts starting within 24 hours count as urgent and MUST be sent at once. [Spec v0.5 section 7, BR-10, policies N1, N2, N4]
+The system SHALL notify only the people each step affects, as in the scenarios here and in each step's requirement. Example copy is in `design.md` (D7) and is not binding. Every push MUST say what changed and what to do next, in under 90 characters, with the day and the location's local time. Non-urgent pushes MUST be batched, at most 1 per worker per hour. Offers for shifts starting within 24 hours count as urgent and MUST be sent at once. [Spec v0.5 section 7, BR-10, policies N1, N2, N4]
 
 #### Scenario: Approval notifies only the people involved
 - **GIVEN** a hand-off from Keisha T. to Diego M.
 - **WHEN** it is approved
 - **THEN** only Keisha T., Diego M. and, in automatic mode, the location's managers are notified
+
+#### Scenario: Offer created
+- **GIVEN** a new offer
+- **WHEN** it is created
+- **THEN** only eligible coworkers on a supported app version are notified, by push and in their in-app list
+
+#### Scenario: Taken in manual mode
+- **GIVEN** a location in manual mode
+- **WHEN** a coworker takes an offer
+- **THEN** the people who can approve, never the offerer or taker, get a push and an email
+- **AND** the offerer gets a push saying it's waiting for the manager
 
 #### Scenario: Urgent offer
 - **GIVEN** an offer for a shift starting in 20 hours
@@ -326,7 +375,7 @@ The system SHALL remind the offerer 2 hours before expiry if the offer is still 
 - **THEN** the offerer gets "Nobody has taken your Sat Nov 28 shift yet. It's still yours."
 
 ### Requirement: Copy is safe for sick leave
-Hand-off copy, help text and empty states MUST NOT present giving away a shift as the way to call in sick. They MUST NOT say or imply that a worker has to find their own cover. When nobody can take a shift, the copy SHALL say "Let your manager know", not "Find someone". [Spec v0.5 section 7 copy note, Legal L6]
+Hand-off copy, help text and empty states MUST NOT present giving away a shift as the way to call in sick. They MUST NOT say or imply that a worker has to find their own cover. When nobody can take a shift, the copy SHALL say "Let your manager know", not "Find someone". Any "can't come / sick" path, if one is added, MUST stay separate from giving a shift away. [Spec v0.5 section 7 copy note, Legal L6]
 
 #### Scenario: No eligible coworkers
 - **GIVEN** a worker whose shift nobody can take

@@ -162,3 +162,17 @@ Columns:
 | D2 | Linear project description | "77% of churned ARR" vs the proposal's "77% of churned **SMB** ARR" | Use "SMB" everywhere (coach 03, must-fix 4) |
 | D3 | Q1 decision record, D1 fallback | Moves manual approval to phase 2 if capacity is short. v0.5 and OpenSpec have phase 1 as a mix of automatic and manual. | Fine. If the fallback triggers, update product spec 13.2 and `tasks.md` 4.3 |
 | D4 | WX-315 ticket | Spec refs "Sections 4, 7, 9": 4 and 7 are now pointers | Fine via the ID map; optional link update |
+
+## 6. PM decisions (2026-11-18)
+| Register rows | Decision | Applied in |
+|---|---|---|
+| A1–A5, A7–A9, A11, A12 | Keep the specs; update the intent | `work/intents/hand-off-a-shift-intent.md` |
+| A10 | Hand-offs are off at every location by default; a manager switches them on | OpenSpec "Location activation" (+ scenario "Off by default"); proposal; `design.md` D8; product spec section 9 and 13.2 (GA); WX-307; Linear GA milestone and DMI-23 |
+| A6 | Not decided: the PM asked for an explanation first | — |
+| B1–B6 | Restore all six behaviors | OpenSpec `shift-handoff`: new requirement "Offerer sees who can take the shift"; scenarios "What the coworker sees", re-offer after decline, expiry notifications, "Manager still assigns a minor directly", separate sick path |
+| B8 (blocking 1) | Fixed as a migration defect | Binding rules moved into the specs: "Offer status…", "How hours are counted for hand-offs", three "Event fields" requirements, notification-recipient scenarios. `design.md` D1, D5 and D7 are marked as summaries. |
+| C1–C7 | Only critical gaps are highlighted to the PM; the rest is skipped for now | — |
+| D1, D2 | Update Linear | Project description (v0.7 + OpenSpec link, "SMB"), GA milestone, DMI-19, DMI-23 |
+| Open | The PM's phrase "managers who need it will switch on auto-approve" implies **manual approval by default**. That would reverse the v0.2 decision. Waiting for the PM to confirm. | — |
+
+`openspec validate --all --strict` passes after the changes (7/7).

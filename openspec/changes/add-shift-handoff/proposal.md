@@ -26,6 +26,7 @@ When a worker can't make a shift, the hand-off happens outside ShiftNest, by tex
   - **at or under the weekly hour limit**. This is stricter than direct manager assignment, where going over is only a warning;
   - not the offerer;
   - 18 or older.
+- **Off by default:** a manager switches hand-offs on per location, after confirming every worker under 18 has a birth date entered.
 - **Approval:** automatic by default, or manual per location. Manual approval happens in the manager mobile app, and nobody may approve their own hand-off.
 - **Offer lifecycle:**
   - offers expire 2 h before the shift;
