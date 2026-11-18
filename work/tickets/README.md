@@ -14,7 +14,7 @@
 - **Branch links:** GitHub links point at the branch `claude/inspiring-ride-ghuyn5`. Update them if the work moves to `main`.
 
 ## Our pod: build tickets
-Ordered so the riskiest assumption ("coworkers take offered shifts in time") is tested first.
+Ordered so the riskiest assumption ("coworkers take offered shifts in the app before the offer expires") is tested first.
 
 | Ticket | Linear | Title | Team · Surface | Est. | Why that size | Depends on | Spec refs | Suggested owner | Milestone |
 |---|---|---|---|---|---|---|---|---|---|

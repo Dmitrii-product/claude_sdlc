@@ -175,6 +175,7 @@ Columns:
 | D1, D2 | Update Linear | Project description (v0.7 + OpenSpec link, "SMB"), GA milestone, DMI-19, DMI-23 |
 | Approval default | **No default** (the third option): the manager chooses automatic or manual when switching a location on. Replaces "automatic by default" from v0.2. | OpenSpec "Approval mode per location" (+ scenario "Mode chosen when switching on"), proposal, `design.md` D8; product spec v0.7 sections 1, 2, 9; intent; WX-307; roadmap; Linear DMI-23 and the project description |
 | C1 | A taker withdrawing before manual approval is deferred to phase 2 | Product spec section 16; OpenSpec proposal Out of Scope; Linear issue in the Phase 2 milestone |
-| A6, C7 | Explained again to the PM; waiting for a decision | — |
+| A6 | Riskiest assumption: "Coworkers take offered shifts in the app before the offer expires". Judged by fill rate and expiry rate. | Intent; product spec section 12 (+ metrics table); OpenSpec proposal; tickets README, WX-302, WX-303; Linear DMI-22, DMI-26 |
+| C7 | Explained again to the PM; waiting for a decision | — |
 
 `openspec validate --all --strict` passes after the changes (7/7).

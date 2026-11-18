@@ -8,7 +8,7 @@
 - **Related:** Integrations: payroll export ([DMI-11](https://linear.app/happyfannybear/issue/DMI-11/integrations-payroll-export-picks-up-the-new-assignee-after-a-hand-off)), Clock-in owner ([DMI-15](https://linear.app/happyfannybear/issue/DMI-15/clock-in-owner-tbd-no-shows-follow-the-new-assignee-after-a-hand-off))
 
 ## Why
-Second half of the core slice. It tests the riskiest assumption: coworkers take offered shifts before they expire.
+Second half of the core slice. It tests the riskiest assumption: coworkers take offered shifts in the app before the offer expires.
 
 ## What
 - Eligible coworker sees the offer (day, time, role, whose shift) and taps "Take this shift".

@@ -35,6 +35,7 @@
     - the intent is aligned with the spec;
     - **no default approval mode:** the manager chooses automatic or manual when switching a location on (replaces "automatic by default" from v0.2);
     - a taker withdrawing before manual approval is deferred to phase 2.
+    - **riskiest assumption** fixed as "Coworkers take offered shifts in the app before the offer expires" (section 12), and used the same way in the intent, OpenSpec and tickets.
 
 ## 1. Summary
 A worker who can't work a shift offers it to eligible coworkers at the same location. The first eligible coworker to take it gets it:
@@ -169,16 +170,16 @@ Every schedule change now records its source (NFR-9).
 
 There's no evidence yet to set numeric targets. **Phase 1 of the rollout sets the baselines.** Until then, "success" means beating matched control accounts while every guardrail holds.
 
-**Riskiest assumption** (wording to be confirmed by the PM, see the intent review I-4): *coworkers take offered shifts before they expire, and managers trust automatic approvals.* Phase 1 is judged mainly on **fill rate, expiry rate and switches to manual mode**.
+**Riskiest assumption** (PM decision 2026-11-18): *Coworkers take offered shifts in the app before the offer expires.* If they don't, offers expire and the original worker still has to go in, however well approval works. Phase 1 is judged mainly on **fill rate and expiry rate**. Approval-mode changes and, in manual locations, time to approval are watched as secondary signals.
 
 | Metric | Definition (source) | Baseline | Target | Type |
 |---|---|---|---|---|
 | **Manager-made after-publish edits per location per week** | Schedule changes after publishing with `source = manager_edit` ÷ active locations (warehouse) | ≈ 5.2. Today every after-publish edit is manager-made (`weekly-metrics.csv`, weeks of Oct 19 – Nov 9: 5.16–5.25). | Lower than matched control | **Outcome** |
 | Total after-publish changes per location per week | Manager edits + approved hand-offs (warehouse) | ≈ 5.2 (same) | Watch: flat means changes moved into the app; a rise means people change more | Watch |
 | Share of after-publish changes made by hand-off | approved hand-offs ÷ total after-publish changes | 0 | Grows | Leading |
-| Fill rate | approved ÷ offered (events) | New | Set after phase 1 | **Phase-1 decision metric** |
+| Fill rate | approved ÷ offered (events) | New | Set after phase 1 | **Phase-1 decision metric** (tests the riskiest assumption) |
 | Expiry rate | expired ÷ offered (events) | New | Set after phase 1 | **Phase-1 decision metric** |
-| Switches to manual mode | Locations changing to manual (settings events) | — | Watch | **Phase-1 decision metric** (trust) |
+| Approval-mode changes | Locations switching between automatic and manual (settings events) | — | Watch | Watch (trust in automatic approval) |
 | Time to fill | Median of `approved.occurred_at − offered.occurred_at` (events) | Not measurable today (`company/metrics.md`) | Set after phase 1 | Leading |
 | Adoption | % of activated locations with ≥ 1 offer per week (events) | New | Set after phase 1 | Leading |
 | **Guardrail:** no-show rate | Warehouse | ≈ 3.1% (same weeks: 2.97–3.23%) | Not worse than control | Guardrail |
@@ -201,7 +202,7 @@ Feature flag (kill switch), location activation, approval mode and minimum app v
 | Phase | Who | Length | Entry criteria | Exit criteria |
 |---|---|---|---|---|
 | **0. Internal** | ShiftNest test accounts | 1 week | WX-215 fixed; WX-212 approval screen finished; manager email works; all acceptance criteria pass in staging | Event integrity 100%; no S1/S2 bugs open |
-| **1. Closed beta** | About 20 Pro accounts with 3–12 locations (PROPOSED size), hand-picked, plus matched control accounts. Start with current customers who asked for this: Casa Verde, Bao Down, Tandoor Express, Greenleaf Grocers, FitHub Studios (support tickets), and Daybreak Coffee's non-Seattle locations. Mix of automatic and manual mode. | 3–4 weeks | Phase 0 passed. WX-210 shipped and Android push delivery back to ≈ 97% (its August level, Slack line 54). Minors confirmation done per location. Source tagging live in the warehouse (NFR-9). Support briefed ≥ 1 week ahead (`team.md` line 27). L5, L6 and L8 answered. **No locations under rest or predictive-scheduling rules.** | All guardrails held. Fill rate, expiry rate, time to fill and switches to manual measured, and GA targets set from them. |
+| **1. Closed beta** | About 20 Pro accounts with 3–12 locations (PROPOSED size), hand-picked, plus matched control accounts. Start with current customers who asked for this: Casa Verde, Bao Down, Tandoor Express, Greenleaf Grocers, FitHub Studios (support tickets), and Daybreak Coffee's non-Seattle locations. Mix of automatic and manual mode. | 3–4 weeks | Phase 0 passed. WX-210 shipped and Android push delivery back to ≈ 97% (its August level, Slack line 54). Minors confirmation done per location. Source tagging live in the warehouse (NFR-9). Support briefed ≥ 1 week ahead (`team.md` line 27). L5, L6 and L8 answered. **No locations under rest or predictive-scheduling rules.** | All guardrails held. Fill rate, expiry rate, time to fill and approval-mode changes measured, and GA targets set from them. |
 | **2. Open beta** | Any Pro or Business account with 2+ locations can opt in through Customer Success. Predictive-scheduling locations join once L3 is answered. Locations under rest rules stay out (L2; minimum rest isn't in v1). | 4 weeks | Phase 1 exit met; targets set | Beta beats matched control on manager-made edits per location; guardrails held; targets met |
 | **3. GA** | The account flag is on for all Pro and Business accounts; Starter gets it on request, because single-location owners don't need it (interview 04 line 9). **Every location stays off until a manager switches it on** (after the minors confirmation). Locations under rest rules stay out. | — | Phase 2 exit met; L1, L4 and L7 answered; Legal and Privacy sign-off | — |
 

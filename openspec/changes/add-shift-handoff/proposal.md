@@ -87,4 +87,4 @@ When a worker can't make a shift, the hand-off happens outside ShiftNest, by tex
   - Integrations: payroll export after a hand-off (DMI-11);
   - clock-in owner (DMI-15);
   - Legal and Privacy: L1–L8 (DMI-12, DMI-13).
-- **Riskiest assumption:** coworkers take offered shifts before they expire, and managers trust automatic approvals (product spec section 12). The closed beta is judged on fill rate, expiry rate and switches to manual mode.
+- **Riskiest assumption:** coworkers take offered shifts in the app before the offer expires (product spec section 12). The closed beta is judged on fill rate and expiry rate.

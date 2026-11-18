@@ -2,7 +2,7 @@
 
 - **Originator:** PM, Workforce Experience · **Product owner:** PM, Workforce Experience · **Date:** 2026-11-17 · **Status:** draft
 - **Builds on:** [`work/research/smb-churn-memo.md`](../research/smb-churn-memo.md) · **Next:** `work/specs/hand-off-a-shift-spec.md` (Design stage: product side) and `openspec/changes/add-shift-handoff/` (Design stage: system behavior)
-- **Aligned with the spec on 2026-11-18:** the PM accepted the spec decisions made since this intent was drafted (spec change log v0.2–v0.7; `openspec/changes/add-shift-handoff/`). The riskiest assumption is still to be confirmed.
+- **Aligned with the spec on 2026-11-18:** the PM accepted the spec decisions made since this intent was drafted (spec change log v0.2–v0.7; `openspec/changes/add-shift-handoff/`). The riskiest assumption was confirmed the same day.
 - **Name in the product:** "Give away a shift". `policy-ux-writing` says to use workers' words and avoid "marketplace", "transfer" and "reassignment". "Hand off" is the internal name only.
 
 ## Problem
@@ -78,7 +78,7 @@ Hand-offs happen inside ShiftNest, so the schedule stays right without the manag
   - **Overnight-overlap bug (WX-215):** checking who is eligible relies on the overlap check (SUP-4445, 4455, 4471, 4480).
   - **Platform's shared audit table** for the change record (Slack line 20).
 - **Capacity:** Ana Lima is the only mobile engineer (`team.md` line 12). There's no engineering estimate yet (backlog WX-221: "?").
-- **Riskiest assumption: managers approve in time, and coworkers take offered shifts instead of using the group chat.** If approvals sit, offers expire and the original worker still has to go in.
+- **Riskiest assumption: Coworkers take offered shifts in the app before the offer expires.** If they don't, offers expire and the original worker still has to go in. The closed beta checks it with fill rate and expiry rate. Approval speed only matters at locations that choose manual approval.
 - **Evidence risk:** two July churn notes cite CrewCal's marketplace before its stated August launch.
 
 ## Options considered

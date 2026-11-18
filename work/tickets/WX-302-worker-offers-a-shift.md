@@ -7,7 +7,7 @@
 - **Depends on:** WX-215 ([DMI-6](https://linear.app/happyfannybear/issue/DMI-6/wx-215-overnight-shifts-not-flagged-as-overlapping)), WX-301 ([DMI-19](https://linear.app/happyfannybear/issue/DMI-19/wx-301-hand-off-event-log-storage-and-daily-reconciliation))
 
 ## Why
-First half of the core slice. It tests the riskiest assumption: workers offer shifts in the app instead of the group chat.
+First half of the core slice. It tests the riskiest assumption: coworkers take offered shifts in the app before the offer expires. Offering is the first half; WX-303 is the second.
 
 ## What
 - Worker taps "Give away this shift" on a published shift starting ≥ 4 h from now.
