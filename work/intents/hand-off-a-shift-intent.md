@@ -1,7 +1,7 @@
 # Intent: Hand off a shift
 
 - **Originator:** PM, Workforce Experience · **Product owner:** PM, Workforce Experience · **Date:** 2026-11-17 · **Status:** draft
-- **Builds on:** [`work/research/smb-churn-memo.md`](../research/smb-churn-memo.md) · **Next:** `work/specs/hand-off-a-shift-spec.md` (Design stage; Claude drafts it against the policy skills)
+- **Builds on:** [`work/research/smb-churn-memo.md`](../research/smb-churn-memo.md) · **Next:** `work/specs/hand-off-a-shift-spec.md` (Design stage: product side) and `openspec/changes/add-shift-handoff/` (Design stage: system behavior)
 - **Name in the product:** "Give away a shift". `policy-ux-writing` says to use workers' words and avoid "marketplace", "transfer" and "reassignment". "Hand off" is the internal name only.
 
 ## Problem

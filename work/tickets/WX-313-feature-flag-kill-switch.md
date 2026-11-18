@@ -2,7 +2,7 @@
 
 - **Linear:** [DMI-25](https://linear.app/happyfannybear/issue/DMI-25/wx-313-feature-flag-kill-switch-and-minimum-app-version) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 0
 - **Linear labels:** Team: Workforce · Surface: Backend, Worker app · **Status:** Backlog · **Assignee:** PM until the team joins Linear
-- **Type:** story · **Priority:** P1 · **Estimate:** 3 · **Spec refs:** Section 13.1; BR-14 (`feature_disabled`) ([spec](../specs/hand-off-a-shift-spec.md))
+- **Type:** story · **Priority:** P1 · **Estimate:** 3 · **Spec refs:** Section 13.1; BR-14 (`feature_disabled`) ([OpenSpec](../../openspec/changes/add-shift-handoff/) · [product spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Sam Okoro + Ana Lima
 - **Depends on:** Platform: feature flags ([DMI-9](https://linear.app/happyfannybear/issue/DMI-9/platform-raj-patel-per-account-feature-flags))
 

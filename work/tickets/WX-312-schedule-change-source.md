@@ -2,7 +2,7 @@
 
 - **Linear:** [DMI-31](https://linear.app/happyfannybear/issue/DMI-31/wx-312-tag-every-schedule-change-with-its-source-manager-edit-or-hand) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 1
 - **Linear labels:** Team: Workforce · Surface: Backend, Data & analytics · **Status:** Backlog · **Assignee:** PM until the team joins Linear
-- **Type:** story · **Priority:** P0 for beta · **Estimate:** 3 · **Spec refs:** NFR-9; section 12 ([spec](../specs/hand-off-a-shift-spec.md))
+- **Type:** story · **Priority:** P0 for beta · **Estimate:** 3 · **Spec refs:** NFR-9; section 12 ([OpenSpec](../../openspec/changes/add-shift-handoff/) · [product spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Sam Okoro + Lena Fischer
 - **Depends on:** WX-303 ([DMI-26](https://linear.app/happyfannybear/issue/DMI-26/wx-303-coworker-takes-an-offered-shift-automatic-approval))
 

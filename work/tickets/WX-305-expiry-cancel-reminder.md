@@ -2,7 +2,7 @@
 
 - **Linear:** [DMI-29](https://linear.app/happyfannybear/issue/DMI-29/wx-305-offer-expiry-cancel-by-offerer-and-offerer-reminder) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 0
 - **Linear labels:** Team: Workforce · Surface: Worker app, Backend · **Status:** Backlog · **Assignee:** PM until the team joins Linear
-- **Type:** story · **Priority:** P1 · **Estimate:** 5 · **Spec refs:** UC-4, UC-5, UC-6 (offerer reminder); BR-7 ([spec](../specs/hand-off-a-shift-spec.md))
+- **Type:** story · **Priority:** P1 · **Estimate:** 5 · **Spec refs:** UC-4, UC-5, UC-6 (offerer reminder); BR-7 ([OpenSpec](../../openspec/changes/add-shift-handoff/) · [product spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Sam Okoro + Ana Lima
 - **Depends on:** WX-303 ([DMI-26](https://linear.app/happyfannybear/issue/DMI-26/wx-303-coworker-takes-an-offered-shift-automatic-approval))
 - **Related:** WX-315 ([DMI-20](https://linear.app/happyfannybear/issue/DMI-20/wx-315-design-hand-off-flows-copy-and-timings))

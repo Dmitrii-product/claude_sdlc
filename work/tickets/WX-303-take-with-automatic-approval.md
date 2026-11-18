@@ -2,7 +2,7 @@
 
 - **Linear:** [DMI-26](https://linear.app/happyfannybear/issue/DMI-26/wx-303-coworker-takes-an-offered-shift-automatic-approval) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 0
 - **Linear labels:** Team: Workforce · Surface: Worker app, Backend · **Status:** Backlog · **Assignee:** PM until the team joins Linear
-- **Type:** story · **Priority:** P0 · **Estimate:** 8 · **Spec refs:** UC-2, UC-3A; BR-3, BR-4, BR-5, BR-6, BR-12; NFR-2 ([spec](../specs/hand-off-a-shift-spec.md))
+- **Type:** story · **Priority:** P0 · **Estimate:** 8 · **Spec refs:** UC-2, UC-3A; BR-3, BR-4, BR-5, BR-6, BR-12; NFR-2 ([OpenSpec](../../openspec/changes/add-shift-handoff/) · [product spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Sam Okoro + Ana Lima
 - **Depends on:** WX-302 ([DMI-22](https://linear.app/happyfannybear/issue/DMI-22/wx-302-worker-offers-a-shift-to-eligible-coworkers))
 - **Related:** Integrations: payroll export ([DMI-11](https://linear.app/happyfannybear/issue/DMI-11/integrations-payroll-export-picks-up-the-new-assignee-after-a-hand-off)), Clock-in owner ([DMI-15](https://linear.app/happyfannybear/issue/DMI-15/clock-in-owner-tbd-no-shows-follow-the-new-assignee-after-a-hand-off))

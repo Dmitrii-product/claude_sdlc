@@ -1,6 +1,9 @@
 # Tickets: Hand off a shift (v1)
 
-- **Spec:** [`work/specs/hand-off-a-shift-spec.md`](../specs/hand-off-a-shift-spec.md) (v0.5)
+- **Spec:**
+  - system behavior: [`openspec/changes/add-shift-handoff/`](../../openspec/changes/add-shift-handoff/) (OpenSpec, validated with `openspec validate --strict`);
+  - product side (why, metrics, rollout, legal): [`work/specs/hand-off-a-shift-spec.md`](../specs/hand-off-a-shift-spec.md) (v0.6).
+  - The spec refs below (UC, BR, AC, NFR) are v0.5 IDs. They're kept in the OpenSpec requirement and scenario names; the mapping is in the product spec, sections 4–8 and 14.
 - **Linear project (epic):** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7). Milestones = rollout phases (spec section 13).
 - **Two-way links:**
   - every Linear issue links to its ticket file here and to the spec;

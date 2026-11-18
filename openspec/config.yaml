@@ -1,0 +1,48 @@
+schema: spec-driven
+
+# Project context for OpenSpec artifacts (read by the /openspec-* skills).
+context: |
+  Practice PM workspace for ShiftNest, a fictional shift-scheduling company (see CLAUDE.md).
+  Write every artifact in English, even when the chat is in another language.
+  The product spec in work/specs/ owns the why, metrics, rollout and legal questions;
+  OpenSpec owns system behavior (requirements and scenarios). Don't duplicate between them.
+  Keep traceability IDs from the product spec in brackets, e.g. [BR-2e] or (AC 1).
+  Check behavior against the policy skills in .claude/skills/policy-* (compliance, privacy, UX writing).
+
+rules:
+  proposal:
+    - Link the intent (work/intents/) and the product spec (work/specs/) at the top
+    - List what is out of scope
+  tasks:
+    - Map each task group to its ticket in work/tickets/ and its Linear issue
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

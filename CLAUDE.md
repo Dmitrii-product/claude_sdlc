@@ -42,11 +42,13 @@ People: see `company/team.md`. Metric definitions: see `company/metrics.md`.
 | `work/` | The PM's outputs. Save every deliverable here, in the sub-folder the exercise names. |
 | `exercises/` | Practice tasks with rubrics. `exercises/README.md` is the index. `exercises/coach-notes/` = answer keys: only read them when running the `coach` skill. |
 | `app/` | A tiny slice of the ShiftNest codebase (Node.js, no dependencies) used in build exercises. |
-| `.claude/skills/` | Workflow skills: `coach`, `spec-review`, `spec-to-tickets`, `roleplay`, `release-notes`. Policy skills (org rules every spec must follow): `policy-compliance`, `policy-privacy`, `policy-ux-writing`. |
+| `openspec/` | System behavior in OpenSpec format. `specs/` = how the system behaves today (practice baselines, partly mocked); `changes/` = proposed changes (proposal, design, tasks, spec deltas). Check with `openspec validate --all --strict`. |
+| `.claude/skills/` | Workflow skills: `coach`, `spec-review`, `spec-to-tickets`, `roleplay`, `release-notes`. Policy skills (org rules every spec must follow): `policy-compliance`, `policy-privacy`, `policy-ux-writing`. OpenSpec skills (installed by `openspec init`, linked from `.agents/skills/`): `openspec-propose`, `-explore`, `-apply-change`, `-update-change`, `-sync-specs`, `-archive-change`. |
 | `.claude/hooks/` | `protect-evidence.js` blocks Claude from modifying `inbox/`. |
 
 ## Artifact chain (AI-native SDLC)
-`work/intents/*.md` (Plan) → `work/specs/*.md` (Design; Claude drafts, PM reviews) → `work/tickets/` →
+`work/intents/*.md` (Plan) → `work/specs/*.md` (Design, product side: why, metrics, rollout, legal; Claude drafts, PM reviews)
++ `openspec/changes/<change>/` (Design, system behavior: requirements and scenarios) → `work/tickets/` →
 `work/plans/*.md` (Build; plan mode, approved before code) → PR with tests (Test/Deploy) →
 `work/research/*metrics*` (Maintain) → new intent. Always link back to the previous artifact.
 

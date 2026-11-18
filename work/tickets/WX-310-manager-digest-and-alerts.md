@@ -2,7 +2,7 @@
 
 - **Linear:** [DMI-32](https://linear.app/happyfannybear/issue/DMI-32/wx-310-manager-evening-digest-and-short-notice-alerts-push-email) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 0
 - **Linear labels:** Team: Workforce · Surface: Notifications, Backend · **Status:** Backlog · **Assignee:** PM until the team joins Linear
-- **Type:** story · **Priority:** P1 · **Estimate:** 5 · **Spec refs:** UC-6; BR-15 ([spec](../specs/hand-off-a-shift-spec.md))
+- **Type:** story · **Priority:** P1 · **Estimate:** 5 · **Spec refs:** UC-6; BR-15 ([OpenSpec](../../openspec/changes/add-shift-handoff/) · [product spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Wei Zhang
 - **Depends on:** WX-305 ([DMI-29](https://linear.app/happyfannybear/issue/DMI-29/wx-305-offer-expiry-cancel-by-offerer-and-offerer-reminder)), WX-311 ([DMI-21](https://linear.app/happyfannybear/issue/DMI-21/wx-311-email-channel-for-manager-notifications))
 - **Related:** WX-315 ([DMI-20](https://linear.app/happyfannybear/issue/DMI-20/wx-315-design-hand-off-flows-copy-and-timings))

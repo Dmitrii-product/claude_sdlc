@@ -1,8 +1,9 @@
 # Spec: Hand off a shift (v1)
 
-- **Intent:** [`work/intents/hand-off-a-shift-intent.md`](../intents/hand-off-a-shift-intent.md) · **Product owner:** PM, Workforce Experience · **Version:** v0.5 · **Status:** draft
+- **Intent:** [`work/intents/hand-off-a-shift-intent.md`](../intents/hand-off-a-shift-intent.md) · **Product owner:** PM, Workforce Experience · **Version:** v0.6 · **Status:** draft
 - **Reviews:** [v0.2 review](../reviews/hand-off-a-shift-spec-review.md) · [v0.3 review](../reviews/hand-off-a-shift-spec-v0.3-review.md) · [v0.4 review](../reviews/hand-off-a-shift-spec-v0.4-review.md)
 - **Linear (epic):** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Tickets:** [`work/tickets/README.md`](../tickets/README.md), which maps every Linear issue to its ticket file
+- **System behavior (OpenSpec):** [`openspec/changes/add-shift-handoff/`](../../openspec/changes/add-shift-handoff/): proposal, design, tasks and spec deltas. Validated with `openspec validate --strict`. **This document keeps the product side:** why, scope, decisions, legal, policy, metrics, rollout, concerns and open questions.
 - **Policy owners consulted:** compliance ☐ · privacy ☐ · UX writing ☐. Legal questions are collected in section 10.
 - **Name in the product:** "Give away a shift". "Hand off" is the internal name (`policy-ux-writing`).
 - **Change log:**
@@ -23,6 +24,10 @@
     - minimum rest is removed from v1;
     - manual mode and `birth_date` are kept.
   - **v0.5 (PM decision, 2026-11-17):** nobody can approve a hand-off they offered or took (BR-17).
+  - **v0.6 (2026-11-18):** system behavior moved to OpenSpec.
+    - Use cases, state model, business rules, notifications, acceptance criteria and NFRs (sections 4–8 and 14) now live in `openspec/changes/add-shift-handoff/`, with their IDs kept. The table in section 4 maps every ID.
+    - The overnight-overlap fix is its own change, `fix-overnight-shift-overlap`.
+    - The v0.5 text is in git history (commit `9e0e8a4`).
 
 ## 1. Summary
 A worker who can't work a shift offers it to eligible coworkers at the same location. The first eligible coworker to take it gets it:
@@ -59,249 +64,37 @@ Until approval, the original worker keeps the shift and stays responsible for it
 | **System** | Automatic approval, expiry, reminders, digests, eligibility checks | — |
 | **ShiftNest staff** | PM / engineering | Feature flag (section 13) |
 
-## 4. Use cases
+## 4–8. Use cases, state model, business rules, notifications and acceptance criteria → OpenSpec
+These sections moved to [`openspec/changes/add-shift-handoff/`](../../openspec/changes/add-shift-handoff/) in v0.6:
+- requirements use SHALL/MUST;
+- every acceptance criterion is a scenario named "(AC n)";
+- every requirement cites its v0.5 IDs in brackets.
 
-### UC-1: Worker offers a shift
-- **Actor:** Offerer. **Trigger:** they can't work one of their shifts.
-- **Preconditions:**
-  - hand-offs are on for the location (UC-7);
-  - the shift is published, assigned to the offerer, and starts at least 4 h from now (BR-1);
-  - there's no open offer for this shift yet.
-- **Main flow:**
-  1. The worker opens the shift and taps "Give away this shift".
-  2. The app shows how many coworkers can take it right now (BR-2). For each one it shows first name, last initial and role (BR-9).
-  3. The worker can add a note for the manager (optional; BR-8) and confirms.
-  4. The offer is created with status **OFFERED** and its expiry time is set (BR-7).
-  5. Eligible coworkers are notified (section 7).
-  6. The offerer sees a message that depends on the approval mode:
-     - automatic: "Offered. Still your shift until someone takes it."
-     - manual: "Offered. Still your shift until your manager approves."
-  7. `handoff.offered` is logged (NFR-1).
-- **Alternative flows:**
-  - **No eligible coworkers.** "Nobody can take this shift right now. Let your manager know." No offer is created. (Wording: see the sick-leave note in section 7.)
-  - **Under 4 h to shift start.** The action isn't available: "It's too close to your shift. Let your manager know."
-  - **Manual mode, and nobody else can approve** (e.g. the offerer is the location's only manager and there's no other admin). The app warns: "Nobody else can approve this. Ask an admin." The offer can still be made, but it expires if nobody approves it (BR-17).
+AC 24 was already removed in v0.4.
 
-### UC-2: Coworker takes an offered shift
-- **Actor:** Taker. **Trigger:** a notification, or the list of shifts offered to them.
-- **Preconditions:** the offer is OFFERED. The coworker's eligibility is **recalculated every time** the list is shown, when they take, and at approval (BR-2).
-- **Main flow:**
-  1. The coworker sees the shift (day, time, role, location) and whose it is (first name + last initial; P1). They tap "Take this shift".
-  2. Eligibility is checked again at this moment (BR-2).
-  3. Status becomes **TAKEN** and `handoff.taken` is logged.
-  4. The offer disappears from the other coworkers' lists.
-  5. Approval follows the location's setting (BR-4): **automatic** (UC-3A, the default) or **by the manager** (UC-3B).
-- **Alternative flows:**
-  - **Someone else took it first, or another change won the race (BR-3).** "This offer is no longer available." Nothing changes.
-  - **No longer eligible.** The take is refused with the reason, e.g. "You'd be over your weekly hours."
-
-### UC-3: Hand-off is approved
-Two branches, chosen by the location's approval setting (BR-4, UC-7).
-
-#### UC-3A: Automatic approval (default)
-- **Actor:** System. **Trigger:** a take that passed the eligibility check (UC-2).
-- **Main flow** (in the same transaction as the take; NFR-2):
-  1. The shift moves from the offerer to the taker, and status becomes **APPROVED**.
-  2. The offerer and the taker are notified (section 7).
-  3. The location's managers get a mobile push (batched; BR-13). The approval is also listed in that evening's digest (UC-6).
-  4. `handoff.approved` is logged with `approval_mode = auto` and `actor_type = system`.
-- **Why it's safe:** BR-2 (including the weekly limit and the under-18 rule) is checked at the moment of the take. Automatic approval can't put anyone over their limit or approve a minor (policies C4, C7).
-
-#### UC-3B: Manager approves or declines (location setting: manual)
-- **Actor:** Any manager of the location, or an account admin, **who is neither the offerer nor the taker** (BR-17). **Where:** the manager mobile app, in the same approval list as time-off requests (reusing WX-212).
-- **Trigger:** a push and an email: "Diego M. wants to take Keisha T.'s Sat Nov 28 shift. Approve or decline."
-- **Preconditions:** status is TAKEN.
-- **Main flow:**
-  1. The manager sees the shift, the offerer, the taker, the taker's role, and the taker's hours this week **after** the change (policy C4).
-  2. **Approve:** eligibility is checked again (BR-6). The shift moves to the taker in one step, and status becomes **APPROVED**.
-  3. The offerer and taker are notified. Nobody else is (N1).
-  4. `handoff.approved` is logged with `approval_mode = manual`.
-- **Alternative flows:**
-  - **Decline.** Status becomes **DECLINED**. The offerer keeps the shift and can offer it again as a new offer. The offerer and taker are notified. `handoff.declined` is logged.
-  - **The taker is no longer eligible at approval.** Approve is blocked and the reason is shown. The manager can only decline.
-  - **The manager is the offerer or the taker** (e.g. a shift lead with manager rights). They can see the request, but Approve and Decline are disabled: "Someone else has to approve this." The request goes to the other approvers (BR-17).
-
-### UC-4: Offer expires
-- **Actor:** System. **Trigger:** the expiry time arrives (BR-7) while the status is OFFERED, or TAKEN in manual mode.
-- **Main flow:**
-  1. Status becomes **EXPIRED**.
-  2. The offerer is told "Nobody could take your shift in time. It's still yours." The managers (push) and any taker are told too.
-  3. `handoff.expired` is logged.
-
-### UC-5: Offerer cancels the offer
-- **Actor:** Offerer. **Preconditions:** status is OFFERED, or TAKEN in manual mode (not yet approved).
-- **Main flow:**
-  1. Status becomes **CANCELLED** (`cancel_reason = by_offerer`). The offer disappears.
-  2. If someone had taken it, the taker and the managers are notified.
-  3. `handoff.cancelled` is logged.
-
-### UC-6: Reminders, evening digest and short-notice alerts (BR-15)
-- **Actor:** System. **Manager channels:** mobile push **and** email. The email repeats the push text and adds the full list.
-- **Offerer reminder:** 2 h before expiry, if the shift is still OFFERED: "Nobody has taken your shift yet."
-- **Manager evening digest:**
-  - sent daily at **19:00 location time** (PROPOSED), by push + email;
-  - lists:
-    - every untaken offer for shifts starting in the next **36 h**;
-    - requests waiting for approval (manual mode);
-    - hand-offs approved automatically since the last digest;
-  - sent only if the list isn't empty.
-- **Short-notice alert:** an untaken offer that hasn't appeared in any digest, and whose expiry is less than **4 h** away, triggers an immediate push + email to the managers. This covers same-day offers made after the evening digest.
-- **Manual-mode reminder:** 2 h before expiry, a TAKEN request reminds the managers by push + email: "Approve or decline before [time]."
-- **Logging:** each of these writes `handoff.reminder_sent` per offer, with `reminder_type` set to `offerer`, `digest`, `short_notice` or `approval`.
-
-### UC-7: Manager sets up hand-offs for a location
-- **Actor:** Manager or account admin. **Where:** location settings in the manager web app. **Precondition:** the account's feature flag is on (section 13).
-- **Settings:**
-  1. **Turn hand-offs on.** The manager must first confirm "Every worker under 18 at this location has a birth date entered" (BR-16). The confirmation is stored with who confirmed and when.
-  2. **Approval mode:** "Approve hand-offs automatically" (default) or "I approve each hand-off". A change applies to new takes; requests already TAKEN keep the mode they started with.
-  3. **Turn hand-offs off.** Every open offer at the location is cancelled (`cancel_reason = location_disabled`, BR-14). Offerers and any takers are told their shifts are unchanged.
-- **While hand-offs are on, adding a worker to the location** requires either a birth date or an explicit "18 or older" tick (BR-16).
-- **Logging:** every settings change writes `location.handoff_settings_changed` (NFR-1).
-
-### UC-8: Manager changes a shift that has an open offer (BR-14)
-- **Actor:** Manager.
-- **Trigger:** the manager edits the shift's time, role or location, deletes it, assigns it to someone else, or unpublishes the schedule, while the offer is OFFERED or TAKEN.
-- **Main flow:**
-  1. The manager's change is saved as usual.
-  2. The open offer is **cancelled automatically** (`cancel_reason = shift_changed`, actor = the manager).
-  3. Nothing else needs rolling back, because the schedule doesn't change until a hand-off is approved (BR-5).
-  4. The offerer and any taker are told: "Your manager changed this shift, so the offer was cancelled."
-  5. `handoff.cancelled` is logged.
-- **After APPROVED:** a manager's change is a normal schedule edit, employer-initiated, as today (L4).
-
-## 5. State model
-| From | Event | To | Who |
-|---|---|---|---|
-| — | offer | OFFERED | Offerer |
-| OFFERED | take | TAKEN | Taker |
-| TAKEN | auto-approve (same transaction as the take) | APPROVED | System (automatic mode) |
-| TAKEN | approve | APPROVED | Manager (manual mode) |
-| TAKEN | decline | DECLINED | Manager (manual mode) |
-| OFFERED, TAKEN | cancel by offerer | CANCELLED (`by_offerer`) | Offerer |
-| OFFERED, TAKEN | manager changes the shift | CANCELLED (`shift_changed`) | Manager (applied by the system) |
-| OFFERED, TAKEN | hand-offs turned off for the location | CANCELLED (`location_disabled`) | Manager (applied by the system) |
-| OFFERED, TAKEN | feature turned off for the account | CANCELLED (`feature_disabled`) | System |
-| OFFERED, TAKEN | expire | EXPIRED | System |
-
-- **Final states:** APPROVED, DECLINED, CANCELLED and EXPIRED.
-- **One open offer per shift:** a shift can have at most one offer in OFFERED or TAKEN at a time.
-- **Automatic mode:** two events are still written (`taken`, `approved`), so takes are counted the same way in both modes.
-- **Simultaneous actions** (e.g. cancel and approve, or take and expiry): the first change committed wins. The other gets "This offer is no longer available" and is not logged.
-
-## 6. Business rules
-| ID | Rule | Source |
-|---|---|---|
-| **BR-1** | A worker can offer a shift only if hand-offs are on for the location, and the shift is published, assigned to them, and starts **at least 4 h from now** (PROPOSED). Only one open offer per shift. | Section 9 |
-| **BR-2** | **Eligibility.** A coworker is eligible only if **all** of these are true. It's recalculated whenever the list is shown, at the take, and at approval. | `app/src/schedule.js` lines 59–73; policies C4, C7 |
-| | **a.** Works at the same location. | |
-| | **b.** Has the shift's role. | |
-| | **c.** Is not marked unavailable that day. | |
-| | **d.** Has no overlapping shift, including shifts that cross midnight. Depends on the bug fix WX-215. | |
-| | **e.** Taking the shift keeps them **at or under their weekly hour limit** (40 h unless a lower limit is set, e.g. 24 h in `app/data/seed.json` line 13). If it wouldn't, they are **not eligible**. There is no overtime approval path in v1 (PM decision). | PM decision 2026-11-17 |
-| | **f.** Is not the offerer. | |
-| | **g.** *(Removed in v0.4: minimum rest between shifts is out of scope; see section 2.)* | PM decision 2026-11-17 |
-| | **h.** Is **18 or older on the shift date**, from their birth date or "18 or older" tick (BR-16). A worker with neither is **not eligible**. | Policy C7; L5 |
-| **BR-3** | First valid take wins. Later attempts, and any action that loses a race (section 5), get "This offer is no longer available" and change nothing. | — |
-| **BR-4** | **Approval mode is a location setting** (UC-7). **Automatic** (default): a take that passes BR-2 is approved immediately by the system. **Manual:** the manager approves or declines in the manager mobile app (UC-3B). | PM decisions 2026-11-17 |
-| **BR-5** | Until approval, the offerer stays assigned and responsible. The schedule does not change. | Interview 03 line 9 |
-| **BR-6** | On approval, automatic or manual, the shift moves from offerer to taker in a single step. If the taker no longer passes BR-2, approval is blocked. | Policy C4 |
-| **BR-7** | An offer still OFFERED, or TAKEN under manual approval, expires **2 h before shift start** (PROPOSED). | Section 9; policy N3 |
-| **BR-8** | A note from the offerer is optional and visible only to managers. It is deleted 90 days after the offer reaches a final state (PROPOSED; Kenji Mori to confirm, P6). | Policies P2, P6 |
-| **BR-9** | Coworkers see each other only as first name + last initial and role. Never phone numbers, hours, birth dates or notes. | Policy P1 |
-| **BR-10** | Only the people affected by a step are notified. Non-urgent pushes are batched, at most 1 per worker per hour. Offers for shifts starting within 24 h count as urgent and are sent at once. | Policies N1, N4 |
-| **BR-11** | Hours count toward the week the shift starts in (Mon–Sun, the schedule's `weekStart`). An overnight shift counts its full length in its start day's week. **Known limitation accepted for v1** (PM decision): no split at the workweek boundary, no hours from other locations, no daily overtime (L1). | `app/src/schedule.js` (`shiftDurationHours`, `weeklyHours`) |
-| **BR-12** | A hand-off is always recorded as **employee-initiated**. A manager editing the schedule directly stays employer-initiated, as today. | Policies C1, C2 |
-| **BR-13** | Every automatic approval notifies the location's managers by mobile push. Several within an hour are batched: the first is sent at once, and later ones within the hour go into a single follow-up. All of them are also listed in the evening digest (push + email). | PM decisions 2026-11-17; policy N4 |
-| **BR-14** | Open offers are cancelled automatically when:<br>• a manager edits, deletes, reassigns or unpublishes the shift (UC-8, `shift_changed`);<br>• hand-offs are turned off for the location (UC-7, `location_disabled`);<br>• the account's feature flag is turned off (section 13, `feature_disabled`).<br>Offerers and any takers are told their shifts are unchanged. | PM decisions 2026-11-17 |
-| **BR-15** | Managers are told in advance about offers nobody has taken, by **push and email**: a daily digest at 19:00 location time covering the next 36 h, plus an immediate alert for offers under 4 h from expiry that weren't in a digest (UC-6). Times are PROPOSED. | PM decisions 2026-11-17; interview 01 lines 10 and 20; policy N3 |
-| **BR-16** | **Minors.** Workers get a new optional `birth_date` and an "18 or older" tick, both visible to managers and admins only (section 14).<br>• A worker under 18 on the shift date can **give away** their shifts but can't **take** hand-offs (BR-2h); managers keep assigning them directly, as today.<br>• **Turning a location on:** a manager must confirm that every worker under 18 has a birth date entered (UC-7). That covers existing staff.<br>• **Adding a worker while hand-offs are on:** the manager must enter a birth date or tick "18 or older". A worker with neither is not eligible to take (BR-2h). | Policy C7; L5 |
-| **BR-17** | **No self-approval.** Nobody can approve or decline a hand-off they offered or took.<br>• In manual mode, the approval request goes to the location's other managers and to account admins.<br>• If nobody else can approve, the offerer is warned when making the offer (UC-1), and an unapproved request expires (BR-7).<br>• Automatic mode is unaffected, because the system approves. | PM decision 2026-11-17; policies C1, C2; v0.4 review R3 |
-
-**Difference from today's app:** when a manager assigns a shift directly, going over the weekly limit is only a **warning** (`app/src/schedule.js` lines 71–73). For hand-offs it makes the coworker ineligible. That's intentional: interview 01 line 20 ("it should stop them going into overtime"), SUP-4465, and policy C4.
-
-## 7. Notifications
-Managers get alerts by **mobile push and email**; there is no web inbox in v1. Emails repeat the push text and add the full details or list. ShiftNest already sends transactional email: password-reset emails are the subject of SUP-4418 and SUP-4491.
-
-| When | Who | Channel | Example text (≤ 90 chars, local time with day) |
-|---|---|---|---|
-| Offer created | Eligible coworkers | Push (urgent if the shift starts within 24 h, otherwise batched) + in-app list | "A Sat Nov 28, 1:00–9:00 PM barista shift is up for grabs. Tap to take it." |
-| Approved automatically | Managers | Push (batched) + listed in the evening digest | "Diego M. now works Keisha T.'s Sat Nov 28, 1:00–9:00 PM shift. Approved automatically." |
-| Taken (manual mode) | Managers and admins who can approve (not the offerer or taker; BR-17) | Push + email; approve in the manager mobile app | "Diego M. wants to take Keisha T.'s Sat Nov 28 shift. Approve or decline." |
-| Taken (manual mode) | Offerer | Push | "Diego M. took your Sat Nov 28 shift. Waiting for your manager." |
-| Approved | Offerer + taker | Push | "Approved: your Sat Nov 28 shift is now Diego M.'s." / "You're on Sat Nov 28, 1:00–9:00 PM." |
-| Declined | Offerer + taker | Push | "Not approved. Your Sat Nov 28 shift is still yours." |
-| Evening digest | Managers | Push + email (full list) | "2 offered shifts in the next 36 hours have no taker yet. Tap to review." |
-| Short-notice alert | Managers | Push + email | "Nobody has taken Keisha T.'s Sat 1:00 PM shift. The offer ends at 11:00 AM." |
-| Approval reminder (manual mode) | Managers and admins who can approve (BR-17) | Push + email | "Approve or decline Diego M.'s request before 11:00 AM." |
-| Offerer reminder | Offerer | Push | "Nobody has taken your Sat Nov 28 shift yet. It's still yours." |
-| Expired | Offerer (+ managers, taker) | Push | "Nobody could take your Sat Nov 28 shift in time. It's still yours." |
-| Shift changed by manager | Offerer + taker | Push | "Your manager changed your Sat Nov 28 shift, so your offer was cancelled." |
-| Hand-offs turned off at the location | Offerer + taker | Push | "Giving away shifts was turned off at your store. Your Sat shift is still yours." |
-| Feature turned off | Offerer (+ taker) | Push | "Giving away shifts is paused. Your Sat Nov 28 shift is still yours." |
-
-Names use first name + last initial (policies P1, P3). Wording follows `policy-ux-writing`: "give away" and "take", never "transfer" or "marketplace".
-
-**Copy note: sick leave (legal; review by Nadia Haddad and Marco Rossi before beta).** Many paid-sick-leave laws bar employers from requiring a worker to find their own replacement. Copy, help text and empty states must:
-- never present "Give away a shift" as the way to call in sick;
-- never say or imply that the worker has to find cover;
-- when nobody can take a shift, say "Let your manager know", not "Find someone";
-- if a "can't come / sick" path exists or is added, keep it separate from giving a shift away.
-
-## 8. Acceptance criteria (Given / When / Then)
-1. **Weekly limit (BR-2e).** Given a coworker scheduled for 36 h with a 40 h limit, when a 6 h shift is offered, then they are not shown as eligible and can't take it.
-2. **Lower personal limit (BR-2e).** Given a coworker with a 24 h limit scheduled for 16 h, when an 8 h shift is offered, then they are eligible. When a 9 h shift is offered, they are not.
-3. **Overnight overlap (BR-2d).** Given a coworker working 22:00–06:00 starting Wednesday:
-   - when a Thursday 05:00–11:00 shift is offered, they are not eligible;
-   - when a Thursday 06:00–14:00 shift is offered, they are eligible (touching times don't overlap).
-4. **Role (BR-2b).** Given a shift with role "baker", then coworkers without the baker role are not shown.
-5. **Re-check at take (UC-2).** Given an OFFERED shift, when a coworker who has since picked up an overlapping shift taps "Take", then the take is refused with the reason, and the status stays OFFERED.
-6. **First take wins (BR-3).** Given two eligible coworkers tap "Take" at the same moment, then exactly one ends up as taker. The other sees "This offer is no longer available", and exactly one `handoff.taken` event is logged.
-7. **Offerer stays responsible (BR-5, manual mode).** Given status TAKEN, when the schedule is viewed or a clock-in report runs, then the shift is still assigned to the offerer.
-8. **Manual approval moves the shift (BR-6).** Given manual mode, status TAKEN and the taker still eligible, when the manager approves in the manager mobile app, then the shift is assigned to the taker, and `handoff.approved` is logged with `initiated_by = employee` and `approval_mode = manual`.
-9. **Manual approval blocked (BR-6).** Given manual mode, status TAKEN and the taker now over their weekly limit, when the manager opens the request, then "Approve" is disabled and the reason is shown.
-10. **Expiry (BR-7).** Given a shift starting at 15:00 with an open offer, when it reaches 13:00 without approval, then:
-    - the status is EXPIRED;
-    - the offerer is told the shift is still theirs;
-    - `handoff.expired` is logged.
-11. **Too late to offer (BR-1).** Given a shift starting in 3 h, then "Give away this shift" isn't available.
-12. **Privacy (BR-9).** Given any screen or notification shown to a worker, then no other worker's phone number, hours, birth date or note is visible.
-13. **Event log (NFR-1, NFR-2).** For every state change in section 5 and every settings change in UC-7, exactly one event is written, in the same transaction as the change.
-14. **Automatic approval (UC-3A).** Given automatic mode and an eligible coworker, when they tap "Take", then:
-    - the shift is assigned to them immediately and the status is APPROVED;
-    - `handoff.taken` and `handoff.approved` (`approval_mode = auto`, `actor_type = system`) are written in one transaction;
-    - the offerer, the taker and the managers are notified.
-15. **Automatic approval never over the limit (BR-2e).** Given automatic mode and a coworker whose hours would go over their limit, when they tap "Take", then the take is refused and nothing is approved.
-16. **Manager notification batching (BR-13).** Given automatic mode and three hand-offs approved at one location within an hour, then the first push is sent at once, the next two are combined into one follow-up, and all three are listed in that evening's digest.
-17. **Mode change (UC-7).** Given a request TAKEN under manual mode, when the manager switches the location to automatic, then that request still waits for the manager, and the next take is approved automatically.
-18. **Minor can't take (BR-2h).** Given a worker who is 17 on the shift date, then they are not shown as eligible and can't take. Given a worker who turns 18 before the shift date, then they are eligible.
-19. **Minor can still give away (BR-16).** Given a 17-year-old worker, when they offer their own shift, then the offer is created normally.
-20. **Activation needs the minors confirmation (BR-16, UC-7).** Given a location without the confirmation, when a manager tries to turn hand-offs on, then they must confirm first, and `location.handoff_settings_changed` records who confirmed and when.
-21. **Manager change cancels the offer (BR-14).** Given an OFFERED or TAKEN shift, when the manager changes its start time, then:
-    - the offer is CANCELLED with `cancel_reason = shift_changed`;
-    - the schedule shows the manager's change;
-    - the offerer and any taker are notified;
-    - exactly one `handoff.cancelled` event is logged.
-
-    The same holds for delete, reassign and unpublish.
-22. **Evening digest (BR-15).** Given two untaken offers at a location for shifts starting tomorrow, when it's 19:00 location time, then the managers get one push and one email listing both. Given nothing to report, no digest is sent.
-23. **Short-notice alert (BR-15).** Given an offer made at 11:00 for a 16:00 shift (expiry 14:00), then the managers get a push and an email at once, because expiry is under 4 h away and the offer wasn't in a digest.
-24. *(Removed in v0.4: minimum rest.)*
-25. **Kill switch (section 13).** Given open offers in an account, when `handoff.enabled` is turned off, then:
-    - open offers are CANCELLED with `cancel_reason = feature_disabled`;
-    - offerers are told their shifts are still theirs;
-    - approved hand-offs are not changed.
-26. **Race (section 5).** Given a TAKEN request in manual mode, when the offerer cancels and the manager approves at the same moment, then only the first committed change applies, and exactly one event is logged.
-27. **New worker without age info (BR-16).** Given a location with hand-offs on, when a manager adds a worker, then they can't save without a birth date or the "18 or older" tick. Given an existing worker with neither (e.g. imported), then that worker is not shown as eligible and can't take.
-28. **Location turned off (BR-14, UC-7).** Given open offers at a location, when a manager turns hand-offs off there, then:
-    - every open offer at that location is CANCELLED with `cancel_reason = location_disabled`;
-    - offerers and takers are notified;
-    - offers at the account's other locations are not affected.
-29. **Source of every schedule change (NFR-9).** Given an approved hand-off and a manager's edit of another shift after publishing, then the warehouse shows the first change with `source = handoff` and the second with `source = manager_edit`.
-30. **No self-approval (BR-17).** Given manual mode and a shift lead with manager rights who took a shift, when they open the request, then:
-    - Approve and Decline are disabled, with "Someone else has to approve this";
-    - the request is sent to the location's other managers and to account admins;
-    - no approval event ever has `actor_user_id` equal to `from_worker_id` or `to_worker_id`.
-31. **Nobody else can approve (BR-17).** Given manual mode, an offerer who is the location's only manager, and no other account admin, when they offer a shift, then they see "Nobody else can approve this. Ask an admin." If it's taken and nobody approves, it expires at the normal time (BR-7).
+| v0.5 | Now in OpenSpec (capability: requirement) |
+|---|---|
+| UC-1, BR-1 | `shift-handoff`: Offering a shift |
+| BR-8 | `shift-handoff`: Optional note for the manager |
+| UC-2, BR-3 | `shift-handoff`: Taking an offered shift; Eligibility is re-checked |
+| UC-3A, BR-6 | `shift-handoff`: Automatic approval |
+| UC-3B, BR-6, BR-17 | `shift-handoff`: Manual approval; No self-approval |
+| UC-4, BR-7 | `shift-handoff`: Offer expiry |
+| UC-5 | `shift-handoff`: Offerer cancels |
+| UC-6, BR-13, BR-15 | `shift-handoff`: Manager alerts for automatic approvals; Evening digest and short-notice alerts; Reminders before expiry. `notifications`: Manager notification email |
+| UC-7, BR-4 | `shift-handoff`: Location activation; Approval mode per location; Turning a location off cancels its open offers |
+| UC-8, BR-14 | `shift-handoff`: A manager's change cancels the open offer; Account feature flag and kill switch |
+| Section 5 (state model) | `design.md` D1, D2; `shift-handoff`: Offer status and simultaneous actions |
+| BR-2a, b, c, f | `shift-handoff`: Basic eligibility |
+| BR-2d | `shift-handoff`: No overlapping shifts for takers; change `fix-overnight-shift-overlap` (`shift-assignment`) |
+| BR-2e, BR-11 | `shift-handoff`: Weekly hour limit for hand-offs; `design.md` D3 |
+| BR-2h, BR-16 | `shift-handoff`: Minors can't take hand-offs; `worker-profile`: Age information, and Age information required while hand-offs are on |
+| BR-5 | `shift-handoff`: Offerer stays responsible until approval; `attendance`: No-show detection |
+| BR-9 | `shift-handoff`: Coworker privacy |
+| BR-10, section 7 | `shift-handoff`: Hand-off notifications; `design.md` D7 (triggers, recipients and copy) |
+| Section 7, sick-leave copy note | `shift-handoff`: Copy is safe for sick leave |
+| BR-12 | `handoff-event-log`: Hand-offs are employee-initiated |
+| AC 1–31 | Scenarios named "(AC n)" across the change's spec deltas |
 
 ## 9. Decisions and proposed defaults
 | Topic | v0.4 position | Status | Evidence for the exact value? |
@@ -392,12 +185,7 @@ Events, source tagging and dashboards: Lena Fischer (section 16).
 How ShiftNest rolls out features to part of the customer base isn't documented in this repo. The only guidance is the spec template: "Flag, beta cohort, events to instrument, kill switch, success/stop criteria" (`templates/spec.md` line 42). **This plan is a proposal. Confirm the flag tooling and the mobile release process with Priya and Raj.**
 
 **13.1 Controls**
-| Control | Level | Who changes it | What it does |
-|---|---|---|---|
-| `handoff.enabled` feature flag | Account | ShiftNest staff | Turns the feature on for an account. It's server-side, so the mobile apps react without a new release. **Turning it off is the kill switch:** entry points are hidden and open offers are cancelled (`feature_disabled`, AC 25). |
-| Location activation | Location | Manager or admin (UC-7) | Turns hand-offs on per location, after the minors confirmation. Lets us include some of an account's locations but not others, e.g. leave out a Seattle store. Turning it off cancels the location's open offers (AC 28). |
-| Approval mode | Location | Manager or admin (UC-7) | Automatic (default) or manual |
-| Minimum app version | Global | Engineering | Coworkers on app versions without the feature aren't notified or counted as eligible. Offering also needs the new version. |
+Feature flag (kill switch), location activation, approval mode and minimum app version: see `design.md` D8 in [`openspec/changes/add-shift-handoff/`](../../openspec/changes/add-shift-handoff/). They're specified as requirements in `shift-handoff`.
 
 **13.2 Phases**
 | Phase | Who | Length | Entry criteria | Exit criteria |
@@ -424,57 +212,16 @@ How ShiftNest rolls out features to part of the customer base isn't documented i
 - **Sales (Tom Reyes):** talk track that doesn't promise cross-location pickup, swaps, reversal or an audit export.
 - **Managers of activated locations:** in-app announcement and email.
 
-## 14. Non-functional requirements: event log and data
-The goal is a trustworthy record of every hand-off step and settings change, stored now and exportable later (policy C6). No export UI in v1.
+## 14. Non-functional requirements: event log and data → OpenSpec
+Moved in v0.6:
 
-| ID | Requirement |
+| v0.5 | Now |
 |---|---|
-| **NFR-1** | Every state change in section 5, every reminder or digest entry (UC-6), and every settings change (UC-7) writes **one** event to an append-only log. |
-| **NFR-2** | The event is written in the **same transaction** as the change: no change without an event, and no event without a change. In automatic mode, the take, the reassignment and both events are one transaction. |
-| **NFR-3** | Events are never updated or deleted by the application. |
-| **NFR-4** | Events are kept for at least **3 years** (C6; L7). |
-| **NFR-5** | Events carry **IDs only**: no names, phone numbers, birth dates or free text (P4, P6). Names are joined in at export time. |
-| **NFR-6** | Each event has a `schema_version`. Events can be queried by account, location, date range and worker. |
-| **NFR-7** | Storage: write to Platform's shared `audit_events` table if it's ready (Slack line 20). If not, use a Workforce table with the same fields and migrate later. |
-| **NFR-8** | A daily job reconciles state changes against events. Any mismatch alerts engineering; it's a stop criterion (13.3). |
-| **NFR-9** | **Every change to a published schedule records its source:** `manager_edit` or `handoff`, plus the `handoff_id` for hand-offs. The warehouse exposes the source, so the outcome metric can count manager-made edits only (section 12). |
-
-**Hand-off event fields**
-
-| Field | Example | Why it's needed |
-|---|---|---|
-| `event_id` | UUID | Unique, for deduplication |
-| `event_type` | `handoff.offered`, `.taken`, `.approved`, `.declined`, `.cancelled`, `.expired`, `.reminder_sent` | What happened |
-| `occurred_at` | `2026-11-28T18:05:12Z` (UTC) | When (C1) |
-| `handoff_id` | UUID | Groups all events of one offer |
-| `account_id`, `location_id` | IDs | Scope, for querying and export |
-| `location_timezone` | `America/Los_Angeles` | Shows times in local time |
-| `shift_id`, `shift_start`, `shift_end`, `shift_role` | ID, UTC times, `barista` | Which shift (C1) |
-| `from_worker_id` | ID | Previous worker (C1) |
-| `to_worker_id` | ID; empty until taken | New worker (C1) |
-| `actor_user_id`, `actor_type` | ID; `worker` / `manager` / `system` | Who did it (C1) |
-| `initiated_by` | `employee` | Voluntary change, documented (C2) |
-| `approval_mode` | `auto` / `manual`; empty before approval | Whether a person or the system approved (C1) |
-| `cancel_reason` | `by_offerer` / `shift_changed` / `location_disabled` / `feature_disabled` | Why an offer was cancelled |
-| `reminder_type` | `offerer` / `digest` / `short_notice` / `approval` | Which reminder was sent (UC-6) |
-| `status_from`, `status_to` | `OFFERED` → `TAKEN` | The state transition |
-| `to_worker_week_hours_after` | `38.0` | Proves the limit was respected (C4) |
-| `client` | `ios` / `android` / `web` / `system` | Diagnoses platform problems |
-| `schema_version` | `1` | Lets the schema change safely later |
-
-**Settings events** (`location.handoff_settings_changed`): `event_id`, `occurred_at`, `account_id`, `location_id`, `actor_user_id`, `setting` (`enabled`, `approval_mode`, `minors_confirmed`), `old_value`, `new_value`, `schema_version`.
-
-**New data fields (policy P6)**
-
-| Field | Where | Purpose | Who can see it | Retention |
-|---|---|---|---|---|
-| `birth_date` | Worker profile | Age on a shift date, for child-labour eligibility (BR-16) | Managers and admins of the account; never coworkers | While the worker is on the account; deleted when they're removed, unless Legal says longer (L8) |
-| `is_18_or_older` (tick) | Worker profile | Lets a manager confirm an adult without entering a birth date (BR-16) | Managers and admins | Same as `birth_date` |
-| `minors_confirmed_by`, `minors_confirmed_at` | Location settings | Shows a manager confirmed that birth dates were entered for workers under 18 | Managers and admins | As long as the location exists; changes are logged |
-| Schedule-change `source` | Schedule change records | Separates manager edits from hand-offs (NFR-9) | Internal analytics | Same as schedule history |
-| Offerer note | Offer record | Context for the manager | Managers only | 90 days after the final state (BR-8, PROPOSED) |
-
-Analytics events for the success metrics are a separate stream, IDs only (P4). `company/metrics.md` reserves `shift_swap_*` names; confirm the naming with Lena.
+| NFR-1 to NFR-6, NFR-8 | `handoff-event-log` capability |
+| NFR-7 (storage) | `design.md` D5 |
+| NFR-9 (source of every schedule change) | `schedule-editing`: Post-publish change records |
+| Hand-off event fields, settings event fields | `design.md` D5; `handoff-event-log`: Event content, Settings events |
+| New data fields (policy P6) | `design.md` D6; `worker-profile`: Age information |
 
 ## 15. Flagged concerns
 | # | Concern | Raised by | Owner | Resolution | Status |

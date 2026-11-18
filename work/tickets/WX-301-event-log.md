@@ -2,7 +2,7 @@
 
 - **Linear:** [DMI-19](https://linear.app/happyfannybear/issue/DMI-19/wx-301-hand-off-event-log-storage-and-daily-reconciliation) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 0
 - **Linear labels:** Team: Workforce · Surface: Backend · **Status:** Backlog · **Assignee:** PM until the team joins Linear
-- **Type:** story (enabler) · **Priority:** P0 · **Estimate:** 5 · **Spec refs:** NFR-1–NFR-8, section 14 ([spec](../specs/hand-off-a-shift-spec.md))
+- **Type:** story (enabler) · **Priority:** P0 · **Estimate:** 5 · **Spec refs:** NFR-1–NFR-8, section 14 ([OpenSpec](../../openspec/changes/add-shift-handoff/) · [product spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Sam Okoro
 - **Depends on:** —
 - **Related:** Platform: audit_events ([DMI-8](https://linear.app/happyfannybear/issue/DMI-8/platform-raj-patel-audit-events-q1-date-and-fit-for-hand-off-events))

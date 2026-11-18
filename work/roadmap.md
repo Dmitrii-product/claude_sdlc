@@ -2,7 +2,7 @@
 
 - **Updated:** 2026-11-17 by PM, Workforce Experience · **Status:** draft, for review with Daniel (VP Product) and Priya (EM)
 - **Replaces:** `inbox/planning/roadmap-current.md` (Oct 19, previous PM). That file is kept as evidence and isn't edited.
-- **Priority project:** Hand off a shift (v1). [Spec](specs/hand-off-a-shift-spec.md) · [Tickets](tickets/README.md) · [Linear project](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7)
+- **Priority project:** Hand off a shift (v1). [Product spec](specs/hand-off-a-shift-spec.md) · [OpenSpec change](../openspec/changes/add-shift-handoff/) · [Tickets](tickets/README.md) · [Linear project](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7)
 - **Decision record:** [`decisions/03-q1-sequence.md`](decisions/03-q1-sequence.md): the Q1 sequence, what each yes costs, what we say no to, and messages to Hannah, Daniel and Aisha.
 - **Linear:** every item below is in Linear. Projects: [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7), [Schedule change history (audit)](https://linear.app/happyfannybear/project/schedule-change-history-audit-94dd59351ce9), [Open shift board](https://linear.app/happyfannybear/project/open-shift-board-60a69a39e752). Backlog items are issues DMI-36 to DMI-44.
 - **Format:** Now / Next / Later. Dates are targets, not promises. No item has an engineering estimate from Priya yet. The capacity math below is the PM's rough check, not an estimate.
@@ -200,6 +200,6 @@ In rough order. What comes after v1 is decided at the phase 1 exit (D4).
 - **Previous work artifacts:**
   - `work/research/smb-churn-memo.md`;
   - `work/intents/hand-off-a-shift-intent.md`;
-  - `work/specs/hand-off-a-shift-spec.md` (v0.5);
+  - `work/specs/hand-off-a-shift-spec.md` (v0.5; v0.6 moved behavior to `openspec/changes/add-shift-handoff/`);
   - `work/tickets/README.md`.
 - **Not used:** `inbox/metrics/swap-beta/`. It's a fast-forward scenario dated Feb 2027 for exercise 10, not current data.

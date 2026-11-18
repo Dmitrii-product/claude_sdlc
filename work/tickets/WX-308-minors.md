@@ -2,7 +2,7 @@
 
 - **Linear:** [DMI-24](https://linear.app/happyfannybear/issue/DMI-24/wx-308-minors-birth-date-or-18-or-older-on-workers-under-18s-cant-take) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 0
 - **Linear labels:** Team: Workforce · Surface: Manager web, Backend · **Status:** Backlog · **Assignee:** PM until the team joins Linear
-- **Type:** story · **Priority:** P0 · **Estimate:** 5 · **Spec refs:** BR-16, BR-2h ([spec](../specs/hand-off-a-shift-spec.md))
+- **Type:** story · **Priority:** P0 · **Estimate:** 5 · **Spec refs:** BR-16, BR-2h ([OpenSpec](../../openspec/changes/add-shift-handoff/) · [product spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Jonas Weber + Sam Okoro (depends on who owns the worker profile)
 - **Depends on:** Daniel: owners + sign-off ([DMI-14](https://linear.app/happyfannybear/issue/DMI-14/vp-product-daniel-okafor-owners-for-worker-profile-and-clock-in-kiosk))
 - **Related:** Legal review ([DMI-12](https://linear.app/happyfannybear/issue/DMI-12/legal-nadia-haddad-legal-review-for-hand-offs-l1-l7)), Privacy review ([DMI-13](https://linear.app/happyfannybear/issue/DMI-13/privacy-kenji-mori-privacy-review-birth-dates-retention-names-in-the))

@@ -2,7 +2,7 @@
 
 - **Linear:** [DMI-30](https://linear.app/happyfannybear/issue/DMI-30/wx-309-manual-approval-in-the-manager-mobile-app-with-no-self-approval) · **Project:** [Hand off a shift (v1)](https://linear.app/happyfannybear/project/hand-off-a-shift-v1-8104bf4001f7) · **Milestone:** Phase 0
 - **Linear labels:** Team: Workforce · Surface: Manager mobile, Backend, Notifications · **Status:** Backlog · **Assignee:** PM until the team joins Linear
-- **Type:** story · **Priority:** P1 · **Estimate:** 8 · **Spec refs:** UC-3B; BR-4 (manual), BR-6, BR-17 ([spec](../specs/hand-off-a-shift-spec.md))
+- **Type:** story · **Priority:** P1 · **Estimate:** 8 · **Spec refs:** UC-3B; BR-4 (manual), BR-6, BR-17 ([OpenSpec](../../openspec/changes/add-shift-handoff/) · [product spec](../specs/hand-off-a-shift-spec.md))
 - **Suggested owner:** Ana Lima (manager mobile) + Sam Okoro
 - **Depends on:** WX-212 ([DMI-5](https://linear.app/happyfannybear/issue/DMI-5/wx-212-manager-mobile-approve-time-off-requests-finish)), WX-303 ([DMI-26](https://linear.app/happyfannybear/issue/DMI-26/wx-303-coworker-takes-an-offered-shift-automatic-approval)), WX-307 ([DMI-23](https://linear.app/happyfannybear/issue/DMI-23/wx-307-location-settings-turn-hand-offs-onoff-and-choose-approval-mode)), WX-311 ([DMI-21](https://linear.app/happyfannybear/issue/DMI-21/wx-311-email-channel-for-manager-notifications)), Platform: roles ([DMI-10](https://linear.app/happyfannybear/issue/DMI-10/platform-raj-patel-roles-who-can-approve-hand-offs-and-change-settings))
 
