@@ -54,7 +54,7 @@ When a worker can't make a shift, the hand-off happens outside ShiftNest, by tex
 - `worker-profile`:
   - optional birth date and "18 or older" tick, visible to managers and admins only;
   - one of the two is required when adding a worker while hand-offs are on.
-- `attendance`: no-shows are attributed to the assignee at shift start, so they follow an approved hand-off. This area belongs to another team; its owner is to be confirmed (DMI-14, DMI-15).
+- `attendance`: no-shows are attributed to the assignee at shift start, so they follow an approved hand-off. This area belongs to another team; its owner is to be confirmed (DMI-14, DMI-15). Previously the rule didn't say which assignee counts, because assignments only changed by manager edits. Swaps arranged outside ShiftNest left the original worker flagged, e.g. SUP-4423: "our clock-in report flagged a no-show for her".
 
 ## Out of Scope
 - A taker withdrawing before a manager approves (planned for phase 2, PM decision 2026-11-18).

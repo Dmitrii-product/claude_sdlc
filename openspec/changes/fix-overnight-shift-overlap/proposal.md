@@ -16,7 +16,7 @@ It reproduces with `app/data/seed.json`:
 The same check also misses overlaps **on the same date**, because it reads an overnight shift's end (06:00) as that same morning: a worker holding Mon 22:00–06:00 can also be assigned Mon 18:00–23:00, and the conflict report stays empty. No customer has reported this case yet. Found in the OS1 baseline audit (`work/openspec/os1-baseline-audit.md`, section 7) and added to WX-215 on 2026-11-23.
 
 ## What Changes
-- The overlap check compares real start and end times, so a shift that runs past midnight overlaps a next-day shift that starts before it ends.
+- The overlap check compares real start and end times, so a shift that runs past midnight overlaps a next-day shift that starts before it ends, and a same-date shift that starts before midnight.
 - Shifts that only touch (one ends when the next starts) still don't overlap.
 - The schedule conflict report uses the same check, so existing double bookings show up.
 
@@ -26,7 +26,7 @@ The same check also misses overlaps **on the same date**, because it reads an ov
 - None.
 
 ### Modified Capabilities
-- `shift-assignment`: the "Overlapping shifts" requirement now covers shifts that cross midnight.
+- `shift-assignment`: the "Overlapping shifts" requirement now covers shifts that cross midnight. Previously there was no rule for shifts that cross midnight, and the implementation compared shifts on the same date only, so overnight double bookings were missed (WX-215).
 
 ## Impact
 - **Code:** `app/src/schedule.js` (`shiftsOverlap`, used by `findConflicts`, `validateAssignment` and `allConflicts`), plus new tests in `app/test/schedule.test.js`.
