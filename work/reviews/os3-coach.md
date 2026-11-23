@@ -34,10 +34,12 @@
 - **Thinking past the rubric on OpenSpec mechanics.** You spotted that a MODIFIED in the hand-off change would overwrite WX-211's requirement on archive, and chose a structure that doesn't depend on archive order.
 
 ### Must fix before this would survive a real review (ranked)
-1. **You edited another team's in-flight change from explore mode, and added scope to it.**
-   - Task 3.4 and a new requirement went into `add-shift-handoff`, but nobody sized them. That's Wei's work inside Priya's 69-point plan.
-   - The owners (Wei, Sam, Marco) haven't seen it, and WX-304/WX-306 weren't updated.
+1. **You edited an in-flight change from explore mode, and added unsized engineering scope to it.**
+   - `add-shift-handoff` is your own pod's change, built from your product spec. But its tasks are engineers' work.
+   - Task 3.4 and a new requirement went in, and nobody sized them. That's Wei's work inside Priya's 69-point plan.
+   - The engineering owners (Wei, Sam) and Marco haven't seen it, and WX-304/WX-306 weren't updated.
    - The intent is right; the route isn't. Either split the hand-off edits into their own PR via `/openspec-update-change` with the owners as reviewers, or keep them here but get Wei's estimate and Priya's OK before merge.
+   - **PM decision (2026-11-23):** keep the edits in PR #5 and get Wei's review before merge (the second route). Fine as long as the merge actually waits for it.
 2. **F3 contradicts your own definition and a policy line, and has no reason.**
    - The decision record's "Why" for F3 is "The PM keeps today's audience". That describes the choice; it doesn't justify it.
    - §2.4 rates this risk (R7) "Low / Low", yet N1 is explicit (`policy-ux-writing` line 15).
