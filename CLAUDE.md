@@ -5,7 +5,7 @@ Claude-assisted SDLC (discover → define → plan → build → ship → measur
 Everything about ShiftNest, its customers, competitors and people is invented.
 
 ## Who I am (the user)
-- Role: Senior PM, **Workforce Experience pod** at ShiftNest.
+- Role: Senior PM (Senior Product Manager), **Workforce Experience pod** at ShiftNest.
 - I report to Daniel Okafor (VP Product).
 - Language: everything committed to this repo (documents, code, comments, commit messages) is in **English**,
   even when we talk in another language in chat.
