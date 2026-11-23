@@ -6,6 +6,7 @@
 - **Depends on:**
   - change `fix-overnight-shift-overlap` (WX-215);
   - WX-212 (manager mobile approvals) and WX-210 (Android push migration);
+  - WX-211 (schedule-change pushes only to affected workers). It must ship first: it holds the per-worker record of what each worker was last told, and it sends the republish push that this change adds the "offer cancelled" line to (`work/decisions/04-wx-211-notification-scope.md`);
   - Platform asks DMI-8, DMI-9, DMI-10.
 
 ## Why

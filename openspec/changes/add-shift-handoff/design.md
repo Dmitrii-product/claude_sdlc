@@ -114,12 +114,16 @@ Managers get **push and email**; there's no web inbox in v1. The copy follows `p
 | Approval reminder | Approvers | Push + email | "Approve or decline Diego M.'s request before 11:00 AM." |
 | Offerer reminder | Offerer | Push | "Nobody has taken your Sat Nov 28 shift yet. It's still yours." |
 | Expired | Offerer (+ managers, taker) | Push | "Nobody could take your Sat Nov 28 shift in time. It's still yours." |
-| Shift changed by manager | Offerer | Push (one push covers the change and the cancellation) | "Your Sat Nov 28 shift is now 2:00–10:00 PM, so your offer was cancelled." |
-| Shift changed by manager | Taker | Push | "Your manager changed the Sat Nov 28 shift you took, so the offer was cancelled." |
+| Shift changed by manager | Offerer | WX-211's republish push, with the cancellation added by this change (one push) | "Your Sat Nov 28 shift is now 2:00–10:00 PM, so your offer was cancelled." |
+| Shift changed by manager | Taker | Push (this change) | "Your manager changed the Sat Nov 28 shift you took, so the offer was cancelled." |
 | Location turned off | Offerer + taker | Push | "Giving away shifts was turned off at your store. Your Sat shift is still yours." |
 | Feature turned off | Offerer (+ taker) | Push | "Giving away shifts is paused. Your Sat Nov 28 shift is still yours." |
 
-**Overlap with schedule-change pushes (WX-211).** WX-211 changes the republish push: only workers whose own shifts changed get it, and it says what changed. A hand-off push already tells the offerer and the taker about their change, so this change owns the overlap: a change made by an approved hand-off, or announced in the combined "shift changed, offer cancelled" push, counts as already notified, and a later republish doesn't repeat it. WX-211's own specs don't mention hand-offs. With today's all-worker "Your schedule was updated" push there is no per-shift push to suppress, so the rule only bites once WX-211 ships. Decision and reasons: `work/decisions/04-wx-211-notification-scope.md`.
+**Overlap with schedule-change pushes (WX-211).** WX-211 ships first (see the proposal's dependencies). It changes the republish push: only workers whose own shifts changed get it, and it says what changed. WX-211 also keeps a per-worker record of what each worker was last told. This change uses that record in two ways (task 3.4):
+- an approved hand-off is marked as already notified to the offerer and the taker, so a later republish doesn't repeat it;
+- when a manager's change cancels an open offer, this change adds "so your offer was cancelled" to the offerer's republish push. The offerer gets one push, sent by WX-211.
+
+WX-211's own specs don't mention hand-offs. Decision, reasons and the review with Wei: `work/decisions/04-wx-211-notification-scope.md`.
 
 ### D8. Controls
 | Control | Level | Who changes it | Effect |
@@ -148,6 +152,7 @@ These values are PROPOSED and should be configuration, not code, so WX-315 can c
   - manual approval reuses the WX-212 screen;
   - plan B (PM, 2026-11-18): if WX-309 isn't ready for phase 1, or managers don't approve in time, switch to automatic approval only and revise the requirements (`shift-handoff`: approval mode, manual approval, no self-approval).
 - **Event storage:** Platform's `audit_events` may slip, which means a migration later. *Mitigation:* the fallback table uses the same fields.
+- **WX-211 is now a prerequisite:** a WX-211 slip delays the hand-off foundation, and both need Wei after WX-210. *Mitigation:* the PM agrees the order and the size of WX-211 with Priya before sprint planning.
 
 ## Open Questions
 1. Can the WX-212 approval list take a second request type, and when does WX-212 finish? (Ana Lima, Priya Nair)
@@ -155,3 +160,4 @@ These values are PROPOSED and should be configuration, not code, so WX-315 can c
 3. Who counts as a manager who can approve and change settings, including shift leads? (Raj Patel, DMI-10)
 4. Is feature-flag tooling available, or does Platform need to build it? (Raj Patel, DMI-9)
 5. Does payroll export read the schedule or clock-ins? (Integrations, DMI-11)
+6. When does a manager's change cancel an open offer: at the edit, or at republish? It depends on whether workers see edits before republish. If edits stay drafts until republish, cancel at republish, so the offer doesn't look open to the offerer while it's already cancelled. (Jonas Weber, with Wei Zhang)
