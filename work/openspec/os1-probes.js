@@ -46,6 +46,10 @@ out('P8', 'holds Mon 09–17 → Mon 13–21', overlap('09:00', '17:00', '2026-1
 out('P9', 'holds Mon 09–13 → Mon 13–17 (touching): ok?', overlap('09:00', '13:00', '2026-11-23', '13:00', '17:00').ok);
 out('P10', 'holds Mon 22–06 → Mon 23:00–23:30 (same date): ok?', overlap('22:00', '06:00', '2026-11-23', '23:00', '23:30').ok);
 out('P11', 'holds Mon 22–06 → Tue 05:30–13:30: ok?', overlap('22:00', '06:00', '2026-11-24', '05:30', '13:30').ok);
+out('P24', 'holds Mon 22–06 → Mon 18:00–23:00 (same date): [ok?, report]', [
+  overlap('22:00', '06:00', '2026-11-23', '18:00', '23:00').ok,
+  S.allConflicts({ shifts: [sh('p', '2026-11-23', '22:00', '06:00', 'a'), sh('q', '2026-11-23', '18:00', '23:00', 'a')] }),
+]);
 out('P12', 'limit 40, holds 36h → +6h', limit(40, [8, 8, 8, 8, 4], 6));
 out('P13', 'limit 40, holds 32h → +8h (exactly 40h): warnings', limit(40, [8, 8, 8, 8], 8).warnings);
 out('P14', 'conflict report on app/data/seed.json', S.allConflicts(seed()));
