@@ -11,7 +11,7 @@
 - **What's in the Linear project:** only the 15 build tickets below. Prerequisites and asks to other teams are separate Linear issues outside the project and its milestones; they're linked from the build tickets as blockers or related issues.
 - **Linear labels:** every issue has a **Team** label (who does the work) and one or more **Surface** labels (where the change lands), plus a type (Feature, Improvement, Bug, External ask).
 - **Assignee and status:** everything is in Backlog and assigned to the PM, because team members aren't in the Linear workspace (one team, DMI). The suggested owner is in each issue; reassign when people join.
-- **Branch links:** GitHub links point at the branch `claude/inspiring-ride-ghuyn5`. Update them if the work moves to `main`.
+- **Branch links:** GitHub links in Linear point at `main` (moved from `claude/inspiring-ride-ghuyn5` on 2026-11-23, when `main` became the default branch).
 
 ## Our pod: build tickets
 Ordered so the riskiest assumption ("coworkers take offered shifts in the app before the offer expires") is tested first.
