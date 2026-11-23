@@ -2,7 +2,7 @@
 
 - **Date:** 2026-11-23 · **Decider:** Workforce Experience PM
 - **Consulted:** not yet. Wei Zhang, Marco Rossi, Priya Nair and Nadia Haddad review this in the PR (see "Open items") · **Informed:** Grace Liu (Support), Daniel Okafor (VP Product)
-- **Status:** decided by the PM on F1–F6; F5 needs Marco's sign-off on a policy gap; F7 waits for Nadia
+- **Status:** decided by the PM on F1–F6; hand-off edits approved by Wei (practice roleplay, round 3); F5 needs Marco's sign-off on a policy gap; F7 waits for Nadia
 - **Builds on:** [WX-211 explore](../openspec/os3-wx-211-explore.md) (evidence, current behavior, full "affected" table), `inbox/planning/backlog.csv` line 5 (WX-211), [roadmap](../roadmap.md) line 29, baseline `openspec/specs/notifications/spec.md` lines 18–24, change `openspec/changes/add-shift-handoff/`
 
 ## Context
@@ -59,7 +59,9 @@ Wei reviewed the hand-off edits in PR #5. This was a practice roleplay (`/rolepl
 - Wei doesn't start task 3.4 before Jonas answers open question 6;
 - WX-211's design (OS4) must include the hook through which hand-offs add their line to the republish push.
 
-**After round 2, the PM removed the hard dependency** (2026-11-23). The dependency made the Q1 priority project (hand-offs, OKR 1) wait on a small ticket, and it isn't needed: before WX-211 there's no per-shift republish push to repeat. Either change can ship first, and whichever ships second does the joining (task 3.4). If anything else comes up between them, it's a separate follow-up, not a reason to block hand-offs. Wei's two conditions still stand. Waiting for Wei to confirm (round 3).
+**After round 2, the PM removed the hard dependency** (2026-11-23). The dependency made the Q1 priority project (hand-offs, OKR 1) wait on a small ticket, and it isn't needed: before WX-211 there's no per-shift republish push to repeat. Either change can ship first, and whichever ships second does the joining (task 3.4). If anything else comes up between them, it's a separate follow-up, not a reason to block hand-offs. Wei's two conditions still stand.
+
+**Round 3:** approve. New condition: in OS4, create the joining ticket (task 3.4) and link it from WX-211, so the double-push risk isn't forgotten if hand-offs ship first. With that, the hand-off edits in PR #5 are agreed.
 
 ## What we are saying no to (and how we'll tell them)
 - **Hourly batching in WX-211.** We'll get it from the shared mechanism built for hand-offs. Tell Marco in this PR and ask him to sign off on the gap.
@@ -76,6 +78,7 @@ Wei reviewed the hand-off edits in PR #5. This was a practice roleplay (`/rolepl
 | 4 | Sign off on the N4 gap (F5); confirm that "first publish to everyone" with per-worker text fits N1 (F3); final copy | Marco Rossi |
 | 5 | How often do managers republish more than once an hour in a way that hits the same worker? | Wei Zhang or Lena |
 | 6 | Update tickets WX-304 and WX-306 and their Linear issues for task 3.4 | PM, with Wei |
+| 7 | In OS4: create the joining ticket for task 3.4, link it from WX-211, and put the hook for the hand-off line in WX-211's design (Wei's conditions) | PM |
 
 ## Revisit when
 - Nadia says the push is legal notice (adds a requirement; revisit F5 if notices can't be held or merged).

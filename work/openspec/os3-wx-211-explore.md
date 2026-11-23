@@ -269,7 +269,9 @@ Example copy is for Marco to finalize. It's under 90 characters, with day and lo
 
 ## 12. Next steps
 1. Send the questions above: R1 to Jonas, the data question to Wei, R2 to Nadia, R3 to Priya, the sign-offs to Marco. Nothing has been sent yet.
-2. Get Wei's confirmation on PR #5 (round 1: request changes, addressed; round 2: approve; then the hard dependency was removed).
+2. Done: Wei approved the hand-off edits in PR #5 (practice roleplay; round 1 request changes, round 2 approve, round 3 approve after the hard dependency was removed).
 3. Update tickets WX-304 and WX-306 for hand-off task 3.4.
 4. Create the follow-up ticket: route schedule-change pushes through WX-304's shared batching.
-5. OS4: `/openspec-propose` WX-211 from this doc and decision 04.
+5. OS4: `/openspec-propose` WX-211 from this doc and decision 04. Wei's conditions:
+   - put the hook for the hand-off line in WX-211's design;
+   - create the joining ticket (task 3.4) and link it from WX-211.
