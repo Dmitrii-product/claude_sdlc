@@ -7,6 +7,7 @@
   - change `fix-overnight-shift-overlap` (WX-215);
   - WX-212 (manager mobile approvals) and WX-210 (Android push migration);
   - Platform asks DMI-8, DMI-9, DMI-10.
+- **Related, not a dependency:** WX-211 (schedule-change pushes only to affected workers). Either can ship first. The joining work (task 3.4) is done by whichever ships second; if hand-offs ship first, it's a separate follow-up ticket when WX-211 ships (`work/decisions/04-wx-211-notification-scope.md`).
 
 ## Why
 When a worker can't make a shift, the hand-off happens outside ShiftNest, by text to the manager or in a group chat the manager isn't in. That costs four things:

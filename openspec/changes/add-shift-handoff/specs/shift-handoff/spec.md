@@ -277,16 +277,28 @@ The offerer SHALL be able to cancel an offer that is OFFERED, or TAKEN and not y
 - **AND** the taker and the managers are notified
 
 ### Requirement: A manager's change cancels the open offer
-When a manager edits a shift's time, role or location, deletes it, assigns it to someone else, or unpublishes the schedule while its offer is open, the offer MUST be cancelled with `cancel_reason = shift_changed`. The manager's change MUST be saved as usual. After approval, a manager's change is a normal employer-initiated edit. [BR-14, UC-8, Legal L4]
+When a manager edits a shift's time, role or location, deletes it, assigns it to someone else, or unpublishes the schedule while its offer is open, the offer MUST be cancelled with `cancel_reason = shift_changed`. The manager's change MUST be saved as usual. After approval, a manager's change is a normal employer-initiated edit. The offerer MUST get exactly one push about the change and the cancellation. [BR-14, UC-8, Legal L4, WX-211]
 
 #### Scenario: Manager changes the shift (AC 21)
 - **GIVEN** an OFFERED or TAKEN shift
 - **WHEN** a manager changes its start time
 - **THEN** the offer is CANCELLED with `cancel_reason = shift_changed`
 - **AND** the schedule shows the manager's change
-- **AND** the offerer and any taker are told "Your manager changed your Sat Nov 28 shift, so your offer was cancelled."
+- **AND** any taker is told "Your manager changed the Sat Nov 28 shift you took, so the offer was cancelled."
 - **AND** exactly one `handoff.cancelled` event is logged
 - **AND** the same holds for delete, reassign and unpublish
+
+#### Scenario: Cancellation push before WX-211
+- **GIVEN** per-worker schedule pushes (WX-211) are not live yet
+- **AND** a manager's change to Keisha T.'s Sat Nov 28 shift cancelled her open offer
+- **WHEN** notifications are sent
+- **THEN** Keisha T. gets the hand-off push "Your manager changed your Sat Nov 28 shift, so your offer was cancelled."
+
+#### Scenario: One push for the change and the cancellation
+- **GIVEN** per-worker schedule pushes (WX-211) are live
+- **AND** a manager's change to Keisha T.'s Sat Nov 28 shift cancelled her open offer
+- **WHEN** the manager republishes the schedule
+- **THEN** Keisha T. gets exactly one push, and it says both the new time and that the offer was cancelled, e.g. "Your Sat Nov 28 shift is now 2:00–10:00 PM, so your offer was cancelled."
 
 ### Requirement: Turning a location off cancels its open offers
 When hand-offs are turned off for a location, every open offer there MUST be cancelled with `cancel_reason = location_disabled`, and offerers and takers MUST be told their shifts are unchanged. [BR-14, UC-7]
@@ -343,6 +355,16 @@ The system SHALL notify only the people each step affects, as in the scenarios h
 - **GIVEN** an offer for a shift starting in 20 hours
 - **WHEN** it is created
 - **THEN** eligible coworkers get a push at once, not in a batch
+
+### Requirement: Hand-off changes aren't announced twice
+A schedule change made by an approved hand-off SHALL count as already notified to the offerer and the taker, because the approval push told them. A later publish or republish of the schedule MUST NOT notify them about it again. The record of what each worker was told is WX-211's; until WX-211 is live, there is no per-shift republish push to repeat. [WX-211 interaction, `work/decisions/04-wx-211-notification-scope.md`, policies N1, N4]
+
+#### Scenario: Republish after an approved hand-off
+- **GIVEN** per-worker schedule pushes (WX-211) are live
+- **AND** a hand-off of Keisha T.'s Sat Nov 28 shift to Diego M. was approved, and both got the approval push
+- **WHEN** the manager later republishes the schedule with no other change to their shifts
+- **THEN** neither Keisha T. nor Diego M. gets a second push about that shift
+- **AND** workers whose own shifts changed in that republish are notified as the `notifications` spec says
 
 ### Requirement: Manager alerts for automatic approvals
 Every automatic approval SHALL notify the location's managers by mobile push. Several approvals within an hour MUST be batched: the first is sent at once, and later ones within that hour go into a single follow-up. All of them MUST also appear in the evening digest. [BR-13, policy N4]

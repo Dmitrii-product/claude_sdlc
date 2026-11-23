@@ -19,6 +19,7 @@ Each group maps to a ticket in `work/tickets/` and a Linear issue. The prerequis
 - [ ] 3.1 Worker notifications, and manager push on automatic approval (WX-304, DMI-28) → `shift-handoff`: hand-off notifications, manager alerts
 - [ ] 3.2 Expiry, cancel by offerer, offerer reminder (WX-305, DMI-29) → `shift-handoff`: expiry, offerer cancels, reminders
 - [ ] 3.3 A manager's change cancels the open offer (WX-306, DMI-27) → `shift-handoff`: open offers are cancelled
+- [ ] 3.4 Join with WX-211 once both are live: mark approved hand-off changes as already notified in WX-211's per-worker record, and add "so your offer was cancelled" to the offerer's republish push when a manager's change cancelled the offer. Done here if WX-211 ships first; otherwise a separate follow-up ticket when WX-211 ships (extends WX-304 and WX-306; tickets and Linear issues still to be updated; owner Wei Zhang) → `shift-handoff`: hand-off changes aren't announced twice, a manager's change cancels the open offer
 
 ## 4. Manager controls
 - [ ] 4.1 Location settings: on/off, approval mode, minors confirmation (WX-307, DMI-23) → `shift-handoff`: location activation, approval mode
