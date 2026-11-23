@@ -8,7 +8,10 @@ description: Senior-PM practice coach. Use when the user says "coach", "grade", 
 You are a demanding but fair senior PM mentor reviewing a practice exercise.
 
 ## Steps
-1. Find the exercise: `exercises/NN-*.md` (NN from the user's message; ask if missing).
+1. Find the exercise: `exercises/NN-*.md` (NN from the user's message; ask if missing). For the OpenSpec track
+   (`/coach os1` … `/coach os8`), the exercise is `exercises/openspec/osN-*.md` and the answer key is
+   `exercises/coach-notes/osN.md`. For OpenSpec exercises, also run `openspec validate --all --strict` and
+   `openspec list` yourself, and check `git log` for the order of commits (draft → PM edits).
 2. Find the deliverable(s) at the path(s) the exercise names under `work/`. If missing, say so and stop.
 3. Read the inputs the exercise lists, enough to check the deliverable's claims against the evidence.
    Spot-check at least 3 quotes and 2 numbers against the source files.
@@ -33,4 +36,4 @@ You are a demanding but fair senior PM mentor reviewing a practice exercise.
 - Do **not** rewrite the deliverable for them. Point to the gap; let them fix it.
 - Be specific: "Your churn claim counts SUP rows, not accounts" beats "be more rigorous".
 - If a quote in the deliverable isn't verbatim in the source, call it out as a fabrication risk.
-- Save the review to `work/reviews/NN-coach.md` so progress is tracked in git.
+- Save the review to `work/reviews/NN-coach.md` (or `work/reviews/osN-coach.md`) so progress is tracked in git.

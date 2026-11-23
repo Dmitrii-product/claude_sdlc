@@ -19,6 +19,11 @@ linear (the playbook says so too), but doing them in order gives you one connect
 | 10 | [Closing the loop on metrics](10-closing-the-loop.md) | Maintain | Closing the loop on metrics | `metrics-review` | 60 min |
 | 11 | [Capstone: codify your process](11-capstone-codify.md) | All | Skills as institutional knowledge | `skill-creator` | 90 min |
 
+## OpenSpec track (OS1–OS8)
+A separate, shorter track on the OpenSpec loop only: read the truth → review → explore → propose → update → apply →
+archive → codify. It works on system behavior in `openspec/` (the main track writes the product spec in `work/specs/`).
+Start at [`openspec/README.md`](openspec/README.md). Coach with `/coach os1` … `/coach os8`.
+
 ## How each exercise works
 1. Read the exercise. It starts with a realistic message from someone at ShiftNest.
 2. Do the work **with Claude**, in this repo. Prompts are suggested, not required — write your own.
