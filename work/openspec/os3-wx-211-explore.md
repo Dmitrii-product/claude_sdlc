@@ -16,7 +16,7 @@
   - we don't know whether workers see edits before republish;
   - Legal may treat the push as a predictive-scheduling notice;
   - "say what changed" may not fit 5 points;
-  - WX-211 is now a hand-off prerequisite, so a WX-211 slip delays hand-offs.
+  - the joining work with hand-offs can be forgotten if hand-offs ship first (R10).
 
 ## 2. Scope and risks
 
@@ -34,9 +34,9 @@
 | S9 | A **per-worker record** of what each worker was last told; the comparison runs against it. Hand-offs mark their changes in it and add their line to the republish push | Review with Wei |
 
 **Done in this PR but owned by `add-shift-handoff`, not WX-211 (F6, after the review with Wei):**
-- WX-211 added to the hand-off dependencies (WX-211 ships first);
-- new requirement `shift-handoff` / "Hand-off changes aren't announced twice" (approved hand-offs);
-- a manager's change that cancels an offer: the offerer gets **one** push, WX-211's republish push with "so your offer was cancelled" added; the taker gets a hand-off cancellation push;
+- **no hard dependency:** either can ship first. Before WX-211 there's no per-shift republish push to repeat, so nothing breaks; the joining (task 3.4) is done by whichever ships second, as a separate follow-up ticket if hand-offs ship first;
+- new requirement `shift-handoff` / "Hand-off changes aren't announced twice" (approved hand-offs, once WX-211 is live);
+- a manager's change that cancels an offer: the offerer gets **exactly one** push. With WX-211 live, it's WX-211's republish push with "so your offer was cancelled" added; before that, the hand-off push. The taker gets a hand-off cancellation push;
 - `design.md` D7 copy, overlap note, new risk, open question 6 (when the offer is cancelled);
 - task 3.4 for Wei.
 
@@ -65,11 +65,11 @@
 | R2 | **Legal treats the push as a predictive-scheduling notice** and wants a record and fixed content | Unknown / High | Question to Nadia (section 11) before OS4 | Nadia Haddad |
 | R3 | **Doesn't fit 5 points.** Per-change copy (F1), unpublish (F4), the per-worker record (S9) and the comparison add work. Wei's first read in the review: "closer to 8" | High / Medium | Wei sizes it in OS4; the PM agrees with Priya what leaves the sprint | Priya Nair, Wei Zhang |
 | R4 | **Wei is the only notifications engineer and WX-210 comes first.** WX-211 realistically starts in sprint 25 at the earliest | High / Medium | Don't promise a date to Support before Priya's plan | Priya Nair |
-| R10 | **WX-211 is now a hand-off prerequisite.** A WX-211 slip delays the hand-off foundation (the Q1 priority project, OKR 1), and both need Wei after WX-210 | Medium / High | The PM agrees the order and size with Priya before sprint planning; keep WX-211 small (F5 = B) | PM, Priya Nair |
+| R10 | **The joining work is forgotten** if hand-offs ship first: double pushes appear when WX-211 ships. (Replaces "WX-211 is a hand-off prerequisite": the PM removed the hard dependency) | Low / Medium | Task 3.4; a follow-up ticket linked from WX-211 in OS4 | PM, Wei Zhang |
 | R5 | **Marco doesn't accept the N4 gap** (2+ publishes within an hour hitting the same worker) | Medium / Medium | Data on republish frequency; follow-up via WX-304 | Marco Rossi |
-| R6 | **Double pushes come back with hand-offs** if task 3.4 isn't carried into WX-304 and WX-306 | Low / Medium (the dependency now makes 3.4 visible) | Update tickets WX-304, WX-306 and their Linear issues | PM, with Wei |
+| R6 | **Double pushes come back with hand-offs** if task 3.4 isn't carried into WX-304 and WX-306 | Low / Medium (task 3.4 is now in the hand-off plan) | Update tickets WX-304, WX-306 and their Linear issues | PM, with Wei |
 | R7 | **First publish to "everyone" may still read as an N1 breach** | Low / Low | Per-worker text; Marco to confirm | Marco Rossi |
-| R8 | **Thin evidence; WAU effect not measured.** The case rests on policy and the hand-off dependency, not volume | Certain / Medium | Present it honestly (3 tickets, not "lots"); decide on measurement in OS4 | PM |
+| R8 | **Thin evidence; WAU effect not measured.** The case rests on policy and on hand-offs needing push that workers haven't muted, not volume | Certain / Medium | Present it honestly (3 tickets, not "lots"); decide on measurement in OS4 | PM |
 | R9 | **The baseline is a mock.** Today's behavior is rebuilt from tickets, not code | Medium / Medium | Wei confirms current behavior (section 5) | Wei Zhang |
 
 ## 3. The case
@@ -190,7 +190,7 @@ Example copy is for Marco to finalize. It's under 90 characters, with day and lo
 | 12 | Several changes for one worker in one publish | that worker, **one** push | "3 of your shifts changed this week. Tap to see them." | F5 |
 | 13 | Several publishes within an hour | one push per worker per publish | n/a | F5: known N4 gap (R5) |
 | 14 | Change made by an approved hand-off | nobody again | n/a | F6: owned by `shift-handoff` |
-| 15 | Manager's edit cancels an open offer | offerer: **one** push at republish (WX-211's push, with the cancellation added by hand-offs); taker: hand-off cancellation push | "Your Sat Nov 28 shift is now 2:00–10:00 PM, so your offer was cancelled." | F6: rules owned by `shift-handoff` |
+| 15 | Manager's edit cancels an open offer | offerer: **one** push at republish (WX-211's push, with the cancellation added by hand-offs; before WX-211, the hand-off push); taker: hand-off cancellation push | "Your Sat Nov 28 shift is now 2:00–10:00 PM, so your offer was cancelled." | F6: rules owned by `shift-handoff` |
 | 16 | A coworker's shift changed | nobody | n/a | |
 
 ## 8. OpenSpec shape (input for OS4)
@@ -216,7 +216,7 @@ Example copy is for Marco to finalize. It's under 90 characters, with day and lo
 ## 9. Interactions with changes in flight
 | Change | Overlap | Resolution |
 |---|---|---|
-| `add-shift-handoff` | 1. After an approved hand-off, a later republish would push Keisha and Diego again. 2. A manager's edit to a shift with an open offer already sends "…so your offer was cancelled" (old AC 21), and WX-211 would send a second push. | **Done in this PR (F6), revised after Wei's review:** WX-211 is a hand-off dependency; "Hand-off changes aren't announced twice" covers approved hand-offs; for a cancelled offer the offerer gets one push, WX-211's republish push with the cancellation added; open question 6 asks when the offer is cancelled; task 3.4 for Wei. `openspec validate add-shift-handoff --strict` passes. |
+| `add-shift-handoff` | 1. After an approved hand-off, a later republish would push Keisha and Diego again. 2. A manager's edit to a shift with an open offer already sends "…so your offer was cancelled" (old AC 21), and WX-211 would send a second push. | **Done in this PR (F6), revised after Wei's review:** no hard dependency, either can ship first and the second does the joining; "Hand-off changes aren't announced twice" covers approved hand-offs; for a cancelled offer the offerer gets one push, WX-211's republish push with the cancellation added; open question 6 asks when the offer is cancelled; task 3.4 for Wei. `openspec validate add-shift-handoff --strict` passes. |
 | `add-shift-handoff` | Both changes touch `notifications`: hand-off ADDs "Manager notification email", and WX-211 will MODIFY "Schedule published notification" | Different requirements, so no archive conflict. |
 | `add-shift-handoff` | Its "Post-publish change records" adds `source = manager_edit | handoff` | Useful hook for WX-211's comparison; Wei to decide in design. |
 | `add-shift-handoff` | Its task 3.1 (WX-304) builds 1-per-hour batching for workers | WX-211 reuses it later to close the N4 gap (follow-up ticket). |
@@ -241,7 +241,7 @@ Example copy is for Marco to finalize. It's under 90 characters, with day and lo
 |---|---|---|
 | R1 | Do workers see a manager's edit before republish? So when should a manager's change cancel an open offer: at the edit or at republish? | Jonas Weber, with Wei Zhang |
 | R2 | Is the push the legal notice for `predictive_scheduling` locations? Do we need a record of it? | Nadia Haddad |
-| R3 / R10 | WX-211 grows (Wei: "closer to 8") and is now a hand-off prerequisite. What leaves the sprint, and how far does the hand-off foundation move? Velocity is about 7 points per engineer per 10-day sprint (`team-capacity.md` lines 18–22); Wei's WX-210 share alone is 8–10 points (line 27). | Priya Nair (PM to raise) |
+| R3 | WX-211 grows (Wei: "closer to 8"). What leaves the sprint? (Hand-offs don't wait for it: no hard dependency.) Velocity is about 7 points per engineer per 10-day sprint (`team-capacity.md` lines 18–22); Wei's WX-210 share alone is 8–10 points (line 27). | Priya Nair (PM to raise) |
 
 **Others:**
 
@@ -268,8 +268,8 @@ Example copy is for Marco to finalize. It's under 90 characters, with day and lo
 > Thanks!
 
 ## 12. Next steps
-1. Send the questions above: R1 to Jonas, the data question to Wei, R2 to Nadia, R3/R10 to Priya, the sign-offs to Marco. Nothing has been sent yet.
-2. Get Wei's re-review of the hand-off edits in PR #5 (round 1: request changes, addressed).
+1. Send the questions above: R1 to Jonas, the data question to Wei, R2 to Nadia, R3 to Priya, the sign-offs to Marco. Nothing has been sent yet.
+2. Get Wei's confirmation on PR #5 (round 1: request changes, addressed; round 2: approve; then the hard dependency was removed).
 3. Update tickets WX-304 and WX-306 for hand-off task 3.4.
 4. Create the follow-up ticket: route schedule-change pushes through WX-304's shared batching.
 5. OS4: `/openspec-propose` WX-211 from this doc and decision 04.

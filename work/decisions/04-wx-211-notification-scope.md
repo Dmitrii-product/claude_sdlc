@@ -33,11 +33,11 @@ Not estimated in engineer-weeks yet. Wei sizes the change in OS4 (propose). The 
    - Wei or Lena checks how often managers republish more than once an hour in a way that hits the same worker (if it's rare, the gap may never need closing);
    - a follow-up ticket routes schedule-change pushes through the shared batching once WX-304 ships. It belongs to WX-211, not to the hand-off change.
 4. **Hand-off overlap (F6):** `add-shift-handoff` owns the rules; WX-211 owns the mechanism. Changes in this PR, after the review with Wei:
-   - **WX-211 is a hand-off dependency** (proposal "Depends on", tasks prerequisites, a new risk in `design.md`).
-   - New requirement `shift-handoff` / "Hand-off changes aren't announced twice": an approved hand-off counts as already notified to the offerer and the taker, so a later republish doesn't repeat it.
-   - "A manager's change cancels the open offer": the offerer learns of the change and the cancellation in **one** push. It's WX-211's republish push, and hand-offs add "so your offer was cancelled" to it. New scenario: "One push for the change and the cancellation". The taker gets a hand-off cancellation push.
+   - **No hard dependency: either can ship first.** Before WX-211, the republish push is the all-worker "Your schedule was updated", so there's no per-shift push that could repeat a hand-off push. The rules below apply once both are live. Whichever ships second does the joining (task 3.4); if hand-offs ship first, it's a separate follow-up ticket when WX-211 ships. WX-211 is listed in the proposal as "Related, not a dependency".
+   - New requirement `shift-handoff` / "Hand-off changes aren't announced twice": once WX-211 is live, an approved hand-off counts as already notified to the offerer and the taker, so a later republish doesn't repeat it.
+   - "A manager's change cancels the open offer": the offerer gets **exactly one** push. Once WX-211 is live, it's WX-211's republish push with "so your offer was cancelled" added ("One push for the change and the cancellation"). Before that, it's the hand-off push ("Cancellation push before WX-211"). The taker gets a hand-off cancellation push.
    - `design.md` D7 has the copy and the overlap note; open question 6 asks when the offer is cancelled.
-   - `tasks.md` task 3.4 for Wei uses WX-211's record.
+   - `tasks.md` task 3.4 for Wei: join with WX-211 once both are live.
 
    `openspec validate add-shift-handoff --strict` passes.
 5. **Agreed with Wei:** WX-211 keeps a per-worker record of what each worker was last told, and compares against it. Hand-offs mark their changes in it and add their line to the republish push. This replaces "compare against the last published version".
@@ -49,11 +49,17 @@ Wei reviewed the hand-off edits in PR #5. This was a practice roleplay (`/rolepl
 |---|---|
 | "Already notified" needs state that doesn't exist today. Who builds it, in which ticket? | **WX-211 builds it**; hand-offs only mark changes in it |
 | Then WX-211 isn't 5 points: per-worker state, diff, per-change copy. "Closer to 8" | **Open:** the PM talks to Priya about size and what leaves the sprint |
-| "Hand-off won't ship first" isn't written anywhere, and after WX-210 (target Dec 18) both land on Wei | **Agreed:** WX-211 added to the hand-off dependencies; the PM tells Priya the hand-off foundation shifts by WX-211's duration |
+| "Hand-off won't ship first" isn't written anywhere, and after WX-210 (target Dec 18) both land on Wei | **Agreed in round 1:** WX-211 added to the hand-off dependencies. **Reversed after round 2** (see below) |
 | AC 21: the offer is cancelled at the edit, but the push goes at republish. Who sends the combined push, and when? | **WX-211 sends it at republish**; hand-offs add the cancellation line |
 | If the manager forgets to republish, the offerer thinks the offer is still open | **Open:** when to cancel (edit or republish) depends on whether edits are drafts until republish. Question to Jonas Weber |
 
-Round 1 verdict: request changes. Addressed in this PR; waiting for Wei's re-review.
+**Round 1:** request changes. Addressed in this PR.
+
+**Round 2:** approve, with two conditions:
+- Wei doesn't start task 3.4 before Jonas answers open question 6;
+- WX-211's design (OS4) must include the hook through which hand-offs add their line to the republish push.
+
+**After round 2, the PM removed the hard dependency** (2026-11-23). The dependency made the Q1 priority project (hand-offs, OKR 1) wait on a small ticket, and it isn't needed: before WX-211 there's no per-shift republish push to repeat. Either change can ship first, and whichever ships second does the joining (task 3.4). If anything else comes up between them, it's a separate follow-up, not a reason to block hand-offs. Wei's two conditions still stand. Waiting for Wei to confirm (round 3).
 
 ## What we are saying no to (and how we'll tell them)
 - **Hourly batching in WX-211.** We'll get it from the shared mechanism built for hand-offs. Tell Marco in this PR and ask him to sign off on the gap.
@@ -66,7 +72,7 @@ Round 1 verdict: request changes. Addressed in this PR; waiting for Wei's re-rev
 |---|---|---|
 | 1 | Do workers see a manager's edit before republish? So when does a manager's change cancel an open offer: at the edit or at republish? | Jonas Weber, with Wei Zhang |
 | 2 | Is the push the legal notice for `predictive_scheduling` locations, and do we need a record of it (question drafted in the explore doc)? | Nadia Haddad |
-| 3 | WX-211 grows (Wei's first read: closer to 8 points) and becomes a hand-off prerequisite. What leaves the sprint, and how far does the hand-off foundation move? | Priya Nair (PM to raise) |
+| 3 | WX-211 grows (Wei's first read: closer to 8 points). What leaves the sprint? (No hand-off delay: there's no hard dependency.) | Priya Nair (PM to raise) |
 | 4 | Sign off on the N4 gap (F5); confirm that "first publish to everyone" with per-worker text fits N1 (F3); final copy | Marco Rossi |
 | 5 | How often do managers republish more than once an hour in a way that hits the same worker? | Wei Zhang or Lena |
 | 6 | Update tickets WX-304 and WX-306 and their Linear issues for task 3.4 | PM, with Wei |
@@ -75,5 +81,5 @@ Round 1 verdict: request changes. Addressed in this PR; waiting for Wei's re-rev
 - Nadia says the push is legal notice (adds a requirement; revisit F5 if notices can't be held or merged).
 - The republish-frequency check shows workers often get 2+ pushes an hour (pull the batching follow-up forward).
 - WX-304's shared batching ships (close the N4 gap).
-- WX-211 slips: the hand-off foundation slips with it, so revisit whether the dependency is still worth it.
+- Hand-offs ship before WX-211: create the joining follow-up ticket (task 3.4) when WX-211 is planned.
 - Jonas says edits are live before republish: revisit when the combined push is sent.
