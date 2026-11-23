@@ -114,9 +114,12 @@ Managers get **push and email**; there's no web inbox in v1. The copy follows `p
 | Approval reminder | Approvers | Push + email | "Approve or decline Diego M.'s request before 11:00 AM." |
 | Offerer reminder | Offerer | Push | "Nobody has taken your Sat Nov 28 shift yet. It's still yours." |
 | Expired | Offerer (+ managers, taker) | Push | "Nobody could take your Sat Nov 28 shift in time. It's still yours." |
-| Shift changed by manager | Offerer + taker | Push | "Your manager changed your Sat Nov 28 shift, so your offer was cancelled." |
+| Shift changed by manager | Offerer | Push (one push covers the change and the cancellation) | "Your Sat Nov 28 shift is now 2:00–10:00 PM, so your offer was cancelled." |
+| Shift changed by manager | Taker | Push | "Your manager changed the Sat Nov 28 shift you took, so the offer was cancelled." |
 | Location turned off | Offerer + taker | Push | "Giving away shifts was turned off at your store. Your Sat shift is still yours." |
 | Feature turned off | Offerer (+ taker) | Push | "Giving away shifts is paused. Your Sat Nov 28 shift is still yours." |
+
+**Overlap with schedule-change pushes (WX-211).** WX-211 changes the republish push: only workers whose own shifts changed get it, and it says what changed. A hand-off push already tells the offerer and the taker about their change, so this change owns the overlap: a change made by an approved hand-off, or announced in the combined "shift changed, offer cancelled" push, counts as already notified, and a later republish doesn't repeat it. WX-211's own specs don't mention hand-offs. With today's all-worker "Your schedule was updated" push there is no per-shift push to suppress, so the rule only bites once WX-211 ships. Decision and reasons: `work/decisions/04-wx-211-notification-scope.md`.
 
 ### D8. Controls
 | Control | Level | Who changes it | Effect |
